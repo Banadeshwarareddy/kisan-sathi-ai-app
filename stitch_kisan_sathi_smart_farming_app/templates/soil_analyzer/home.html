@@ -1,0 +1,69 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block page_title %}Soil Analyzer{% endblock %}
+{% block page_subtitle %}NPK analysis and fertilizer recommendations{% endblock %}
+
+{% block dashboard_content %}
+<div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-white p-8 rounded-2xl shadow-xl">
+            <h3 class="text-xl font-bold mb-6">Soil Data Entry</h3>
+            
+            <div class="space-y-6">
+                <div>
+                    <label class="block font-semibold mb-2">Nitrogen (N)</label>
+                    <input type="range" min="0" max="150" value="45" class="w-full">
+                    <p class="text-right text-green-600 font-bold">45 mg/kg</p>
+                </div>
+
+                <div>
+                    <label class="block font-semibold mb-2">Phosphorus (P)</label>
+                    <input type="range" min="0" max="100" value="30" class="w-full">
+                    <p class="text-right text-green-600 font-bold">30 mg/kg</p>
+                </div>
+
+                <div>
+                    <label class="block font-semibold mb-2">Potassium (K)</label>
+                    <input type="range" min="0" max="250" value="80" class="w-full">
+                    <p class="text-right text-green-600 font-bold">80 mg/kg</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-semibold mb-2">pH Level</label>
+                        <input type="number" value="6.5" step="0.1" class="w-full border rounded-lg px-4 py-2">
+                    </div>
+                    <div>
+                        <label class="block font-semibold mb-2">Moisture %</label>
+                        <input type="number" value="42" class="w-full border rounded-lg px-4 py-2">
+                    </div>
+                </div>
+
+                <button class="w-full bg-amber-600 text-white py-3 rounded-lg hover:bg-amber-700 transition font-semibold">
+                    Analyze Soil
+                </button>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-amber-50 to-amber-100 p-8 rounded-2xl shadow-xl">
+            <h3 class="text-xl font-bold mb-6">Soil Quality Score</h3>
+            <div class="text-center">
+                <div class="text-6xl font-bold text-green-600 mb-4">85/100</div>
+                <p class="text-2xl font-bold text-gray-800 mb-2">Healthy</p>
+                <p class="text-gray-600">Your soil is suitable for intensive cultivation</p>
+            </div>
+
+            <div class="mt-8 space-y-4">
+                <div class="bg-white p-4 rounded-lg">
+                    <p class="font-semibold text-green-800 mb-1">Recommended Crops</p>
+                    <p class="text-sm text-gray-600">Rice, Wheat, Cotton</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg">
+                    <p class="font-semibold text-blue-800 mb-1">Fertilizer Needed</p>
+                    <p class="text-sm text-gray-600">Urea: 50kg, DAP: 25kg</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

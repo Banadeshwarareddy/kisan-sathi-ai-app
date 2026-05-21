@@ -1,0 +1,500 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block page_title %}Weather Forecast{% endblock %}
+{% block page_subtitle %}Real-time weather updates and predictions{% endblock %}
+
+{% block dashboard_content %}
+<div class="max-w-7xl mx-auto">
+    <!-- Search Bar -->
+    <div class="mb-8">
+        <div class="relative max-w-2xl mx-auto">
+            <div class="relative">
+                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                <input 
+                    type="text" 
+                    id="citySearch" 
+                    placeholder="Search for a city..." 
+                    class="w-full pl-12 pr-32 py-4 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all text-lg"
+                    autocomplete="off"
+                />
+                <button 
+                    id="searchBtn" 
+                    class="absolute right-2 top-1/2 -translate-y-1/2 bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition flex items-center gap-2">
+                    <span class="material-symbols-outlined">search</span>
+                    Search
+                </button>
+            </div>
+            
+            <!-- Search Suggestions Dropdown -->
+            <div id="searchSuggestions" class="absolute w-full mt-2 bg-white rounded-xl shadow-xl border border-gray-200 hidden z-50 max-h-64 overflow-y-auto">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="flex justify-center gap-4 mt-4">
+            <button id="detectLocationBtn" class="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                <span class="material-symbols-outlined">my_location</span>
+                Detect My Location
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading Skeleton -->
+    <div id="loadingSkeleton" class="hidden">
+        <div class="animate-pulse">
+            <div class="bg-gray-300 h-64 rounded-2xl mb-8"></div>
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-gray-300 h-32 rounded-xl"></div>
+                <div class="bg-gray-300 h-32 rounded-xl"></div>
+                <div class="bg-gray-300 h-32 rounded-xl"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Weather Content -->
+    <div id="weatherContent">
+        <!-- Current Weather Card -->
+        <div id="currentWeather" class="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-8 rounded-2xl shadow-xl mb-8 relative overflow-hidden">
+            <!-- Animated Background -->
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-10 left-10 w-32 h-32 bg-white rounded-full blur-3xl animate-pulse"></div>
+                <div class="absolute bottom-10 right-10 w-40 h-40 bg-white rounded-full blur-3xl animate-pulse delay-1000"></div>
+            </div>
+            
+            <div class="relative z-10">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h3 id="cityName" class="text-3xl font-bold mb-2">Loading...</h3>
+                        <p id="weatherDescription" class="text-xl text-blue-100">Fetching weather data...</p>
+                        <p id="lastUpdated" class="text-sm text-blue-200 mt-2">Last updated: --</p>
+                    </div>
+                    <div class="text-right">
+                        <div id="weatherIcon" class="text-8xl mb-2">☀️</div>
+                    </div>
+                </div>
+                
+                <div class="flex items-end gap-8">
+                    <div>
+                        <div class="flex items-start">
+                            <span id="temperature" class="text-7xl font-bold">--</span>
+                            <span class="text-4xl mt-2">°C</span>
+                        </div>
+                        <p class="text-blue-100 mt-2">Feels like <span id="feelsLike" class="font-semibold">--</span>°C</p>
+                    </div>
+                    
+                    <div class="flex gap-6 text-sm">
+                        <div>
+                            <p class="text-blue-200">High</p>
+                            <p id="tempMax" class="text-2xl font-bold">--°</p>
+                        </div>
+                        <div>
+                            <p class="text-blue-200">Low</p>
+                            <p id="tempMin" class="text-2xl font-bold">--°</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weather Details Grid -->
+        <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-6 mb-8">
+            <!-- Humidity -->
+            <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="material-symbols-outlined text-3xl text-blue-500">water_drop</span>
+                    <span id="humidity" class="text-3xl font-bold text-gray-800">--%</span>
+                </div>
+                <p class="text-gray-600 font-semibold">Humidity</p>
+            </div>
+
+            <!-- Wind Speed -->
+            <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="material-symbols-outlined text-3xl text-teal-500">air</span>
+                    <span id="windSpeed" class="text-3xl font-bold text-gray-800">--</span>
+                </div>
+                <p class="text-gray-600 font-semibold">Wind Speed (km/h)</p>
+            </div>
+
+            <!-- Pressure -->
+            <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="material-symbols-outlined text-3xl text-purple-500">speed</span>
+                    <span id="pressure" class="text-3xl font-bold text-gray-800">--</span>
+                </div>
+                <p class="text-gray-600 font-semibold">Pressure (hPa)</p>
+            </div>
+
+            <!-- Visibility -->
+            <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="material-symbols-outlined text-3xl text-amber-500">visibility</span>
+                    <span id="visibility" class="text-3xl font-bold text-gray-800">--</span>
+                </div>
+                <p class="text-gray-600 font-semibold">Visibility (km)</p>
+            </div>
+
+            <!-- Sunrise -->
+            <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="material-symbols-outlined text-3xl text-orange-500">wb_twilight</span>
+                    <span id="sunrise" class="text-2xl font-bold text-gray-800">--:--</span>
+                </div>
+                <p class="text-gray-600 font-semibold">Sunrise</p>
+            </div>
+
+            <!-- Sunset -->
+            <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="material-symbols-outlined text-3xl text-indigo-500">wb_twilight</span>
+                    <span id="sunset" class="text-2xl font-bold text-gray-800">--:--</span>
+                </div>
+                <p class="text-gray-600 font-semibold">Sunset</p>
+            </div>
+
+            <!-- Clouds -->
+            <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="material-symbols-outlined text-3xl text-gray-500">cloud</span>
+                    <span id="clouds" class="text-3xl font-bold text-gray-800">--%</span>
+                </div>
+                <p class="text-gray-600 font-semibold">Cloud Cover</p>
+            </div>
+        </div>
+
+        <!-- Farming Recommendations -->
+        <div id="recommendations" class="mb-8">
+            <!-- Populated by JavaScript -->
+        </div>
+
+        <!-- 7-Day Forecast -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl">
+            <h4 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span class="material-symbols-outlined text-blue-600">calendar_month</span>
+                7-Day Forecast
+            </h4>
+            <div id="forecastContainer" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .animate-slide-in {
+        animation: slideIn 0.5s ease-out;
+    }
+    
+    .delay-1000 {
+        animation-delay: 1s;
+    }
+</style>
+
+<script>
+let searchTimeout;
+let currentCity = '{{ default_city }}';
+let abortController = null;
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+    loadWeatherData(currentCity);
+    setupEventListeners();
+});
+
+function setupEventListeners() {
+    // Search input with debounce
+    document.getElementById('citySearch').addEventListener('input', function(e) {
+        clearTimeout(searchTimeout);
+        const query = e.target.value.trim();
+        
+        if (query.length < 2) {
+            document.getElementById('searchSuggestions').classList.add('hidden');
+            return;
+        }
+        
+        searchTimeout = setTimeout(() => {
+            searchCities(query);
+        }, 300);
+    });
+    
+    // Search button
+    document.getElementById('searchBtn').addEventListener('click', function() {
+        const city = document.getElementById('citySearch').value.trim();
+        if (city) {
+            loadWeatherData(city);
+            document.getElementById('searchSuggestions').classList.add('hidden');
+        }
+    });
+    
+    // Enter key on search
+    document.getElementById('citySearch').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            const city = e.target.value.trim();
+            if (city) {
+                loadWeatherData(city);
+                document.getElementById('searchSuggestions').classList.add('hidden');
+            }
+        }
+    });
+    
+    // Detect location
+    document.getElementById('detectLocationBtn').addEventListener('click', detectLocation);
+}
+
+async function searchCities(query) {
+    try {
+        const response = await fetch(`/weather/api/search/?q=${encodeURIComponent(query)}`);
+        const data = await response.json();
+        
+        if (data.success && data.cities.length > 0) {
+            displaySearchSuggestions(data.cities);
+        } else {
+            document.getElementById('searchSuggestions').classList.add('hidden');
+        }
+    } catch (error) {
+        console.error('City search error:', error);
+    }
+}
+
+function displaySearchSuggestions(cities) {
+    const container = document.getElementById('searchSuggestions');
+    container.innerHTML = cities.map(city => `
+        <div class="px-4 py-3 hover:bg-blue-50 cursor-pointer transition flex items-center gap-3 border-b last:border-b-0"
+             onclick="selectCity('${city.name}', '${city.country}', ${city.lat}, ${city.lon})">
+            <span class="material-symbols-outlined text-blue-600">location_on</span>
+            <div>
+                <p class="font-semibold text-gray-800">${city.name}</p>
+                <p class="text-sm text-gray-500">${city.state ? city.state + ', ' : ''}${city.country}</p>
+            </div>
+        </div>
+    `).join('');
+    container.classList.remove('hidden');
+}
+
+function selectCity(name, country, lat, lon) {
+    document.getElementById('citySearch').value = `${name}, ${country}`;
+    document.getElementById('searchSuggestions').classList.add('hidden');
+    loadWeatherData(null, lat, lon);
+}
+
+function detectLocation() {
+    if (!navigator.geolocation) {
+        alert('Geolocation is not supported by your browser');
+        return;
+    }
+    
+    const btn = document.getElementById('detectLocationBtn');
+    btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> Detecting...';
+    btn.disabled = true;
+    
+    navigator.geolocation.getCurrentPosition(
+        position => {
+            loadWeatherData(null, position.coords.latitude, position.coords.longitude);
+            btn.innerHTML = '<span class="material-symbols-outlined">my_location</span> Detect My Location';
+            btn.disabled = false;
+        },
+        error => {
+            alert('Unable to detect location. Please search manually.');
+            btn.innerHTML = '<span class="material-symbols-outlined">my_location</span> Detect My Location';
+            btn.disabled = false;
+        }
+    );
+}
+
+async function loadWeatherData(city = null, lat = null, lon = null) {
+    // Cancel previous request
+    if (abortController) {
+        abortController.abort();
+    }
+    abortController = new AbortController();
+    
+    showLoading();
+    
+    try {
+        // Build query params
+        let params = new URLSearchParams();
+        if (city) {
+            params.append('city', city);
+        } else if (lat && lon) {
+            params.append('lat', lat);
+            params.append('lon', lon);
+        }
+        
+        // Fetch current weather and forecast in parallel
+        const [weatherResponse, forecastResponse] = await Promise.all([
+            fetch(`/weather/api/current/?${params}`, { signal: abortController.signal }),
+            fetch(`/weather/api/forecast/?${params}`, { signal: abortController.signal })
+        ]);
+        
+        const weatherData = await weatherResponse.json();
+        const forecastData = await forecastResponse.json();
+        
+        if (weatherData.success) {
+            displayWeatherData(weatherData.weather);
+            displayRecommendations(weatherData.recommendations);
+        }
+        
+        if (forecastData.success) {
+            displayForecast(forecastData.forecast);
+        }
+        
+        hideLoading();
+        
+    } catch (error) {
+        if (error.name !== 'AbortError') {
+            console.error('Weather fetch error:', error);
+            hideLoading();
+            alert('Failed to load weather data. Please try again.');
+        }
+    }
+}
+
+function showLoading() {
+    document.getElementById('loadingSkeleton').classList.remove('hidden');
+    document.getElementById('weatherContent').style.opacity = '0.5';
+}
+
+function hideLoading() {
+    document.getElementById('loadingSkeleton').classList.add('hidden');
+    document.getElementById('weatherContent').style.opacity = '1';
+}
+
+function displayWeatherData(weather) {
+    // Update city name
+    document.getElementById('cityName').textContent = `${weather.city}, ${weather.country}`;
+    document.getElementById('weatherDescription').textContent = weather.description;
+    document.getElementById('lastUpdated').textContent = `Last updated: ${weather.timestamp}`;
+    
+    // Update temperature
+    document.getElementById('temperature').textContent = weather.temperature;
+    document.getElementById('feelsLike').textContent = weather.feels_like;
+    document.getElementById('tempMax').textContent = weather.temp_max + '°';
+    document.getElementById('tempMin').textContent = weather.temp_min + '°';
+    
+    // Update weather icon
+    document.getElementById('weatherIcon').textContent = getWeatherEmoji(weather.icon);
+    
+    // Update details
+    document.getElementById('humidity').textContent = weather.humidity + '%';
+    document.getElementById('windSpeed').textContent = weather.wind_speed;
+    document.getElementById('pressure').textContent = weather.pressure;
+    document.getElementById('visibility').textContent = weather.visibility;
+    document.getElementById('sunrise').textContent = weather.sunrise;
+    document.getElementById('sunset').textContent = weather.sunset;
+    document.getElementById('clouds').textContent = weather.clouds + '%';
+    
+    // Update background gradient based on weather
+    updateWeatherBackground(weather.main);
+    
+    // Update search input
+    document.getElementById('citySearch').value = `${weather.city}, ${weather.country}`;
+}
+
+function displayForecast(forecast) {
+    const container = document.getElementById('forecastContainer');
+    container.innerHTML = forecast.map(day => `
+        <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-4 rounded-xl text-center hover:shadow-lg transition transform hover:-translate-y-1">
+            <p class="font-semibold text-gray-700 mb-2">${day.day}</p>
+            <div class="text-4xl mb-2">${getWeatherEmoji(day.icon)}</div>
+            <p class="text-sm text-gray-600 mb-2">${day.condition}</p>
+            <div class="flex justify-center gap-2 text-sm">
+                <span class="font-bold text-red-600">${day.temp_max}°</span>
+                <span class="text-gray-400">/</span>
+                <span class="font-bold text-blue-600">${day.temp_min}°</span>
+            </div>
+        </div>
+    `).join('');
+}
+
+function displayRecommendations(recommendations) {
+    const container = document.getElementById('recommendations');
+    
+    if (!recommendations || recommendations.length === 0) {
+        container.innerHTML = '';
+        return;
+    }
+    
+    const typeColors = {
+        'warning': 'bg-red-50 border-red-200 text-red-800',
+        'caution': 'bg-yellow-50 border-yellow-200 text-yellow-800',
+        'info': 'bg-blue-50 border-blue-200 text-blue-800',
+        'success': 'bg-green-50 border-green-200 text-green-800'
+    };
+    
+    container.innerHTML = `
+        <div class="bg-white p-6 rounded-2xl shadow-xl">
+            <h4 class="text-xl font-bold mb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined text-green-600">agriculture</span>
+                Farming Recommendations
+            </h4>
+            <div class="space-y-3">
+                ${recommendations.map(rec => `
+                    <div class="flex items-start gap-3 p-4 rounded-lg border-2 ${typeColors[rec.type] || 'bg-gray-50 border-gray-200'}">
+                        <span class="material-symbols-outlined text-2xl">${rec.icon}</span>
+                        <div>
+                            <p class="font-semibold mb-1">${rec.title}</p>
+                            <p class="text-sm">${rec.message}</p>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `;
+}
+
+function getWeatherEmoji(icon) {
+    const iconMap = {
+        '01d': '☀️', '01n': '🌙',
+        '02d': '⛅', '02n': '☁️',
+        '03d': '☁️', '03n': '☁️',
+        '04d': '☁️', '04n': '☁️',
+        '09d': '🌧️', '09n': '🌧️',
+        '10d': '🌦️', '10n': '🌧️',
+        '11d': '⛈️', '11n': '⛈️',
+        '13d': '❄️', '13n': '❄️',
+        '50d': '🌫️', '50n': '🌫️'
+    };
+    return iconMap[icon] || '☀️';
+}
+
+function updateWeatherBackground(condition) {
+    const card = document.getElementById('currentWeather');
+    const gradients = {
+        'Clear': 'from-blue-400 to-blue-600',
+        'Clouds': 'from-gray-400 to-gray-600',
+        'Rain': 'from-blue-600 to-blue-800',
+        'Drizzle': 'from-blue-500 to-blue-700',
+        'Thunderstorm': 'from-purple-600 to-purple-800',
+        'Snow': 'from-blue-200 to-blue-400',
+        'Mist': 'from-gray-300 to-gray-500',
+        'Fog': 'from-gray-300 to-gray-500'
+    };
+    
+    // Remove all gradient classes
+    card.className = card.className.split(' ').filter(c => !c.startsWith('from-') && !c.startsWith('to-')).join(' ');
+    
+    // Add new gradient
+    const gradient = gradients[condition] || 'from-blue-500 to-blue-600';
+    card.classList.add(...gradient.split(' '));
+}
+
+// Auto-refresh every 10 minutes
+setInterval(() => {
+    const city = document.getElementById('citySearch').value.trim();
+    if (city) {
+        loadWeatherData(city);
+    }
+}, 600000);
+</script>
+{% endblock %}

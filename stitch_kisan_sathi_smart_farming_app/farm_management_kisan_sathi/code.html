@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Farm Management | Kisan Sathi</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#954a00",
+                        "on-surface-variant": "#404943",
+                        "surface-dim": "#b8e4cc",
+                        "primary-fixed": "#b1f0ce",
+                        "primary-container": "#2d6a4f",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#c6f2da",
+                        "secondary-fixed": "#ffdcc6",
+                        "on-primary-fixed": "#002114",
+                        "surface-variant": "#c1ecd4",
+                        "surface-bright": "#e8fff0",
+                        "on-secondary-container": "#602e00",
+                        "inverse-surface": "#0e3727",
+                        "tertiary-container": "#7d5800",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed-dim": "#95d4b3",
+                        "surface-container-highest": "#c1ecd4",
+                        "secondary-fixed-dim": "#ffb784",
+                        "background": "#e8fff0",
+                        "outline-variant": "#bfc9c1",
+                        "tertiary-fixed": "#ffdea9",
+                        "on-tertiary-container": "#ffd388",
+                        "on-surface": "#002114",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#5e4100",
+                        "surface-tint": "#2c694e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#a8e7c5",
+                        "on-background": "#002114",
+                        "tertiary-fixed-dim": "#f9bc47",
+                        "surface-container-low": "#d1fee5",
+                        "tertiary": "#5f4200",
+                        "outline": "#707973",
+                        "inverse-primary": "#95d4b3",
+                        "on-primary-fixed-variant": "#0e5138",
+                        "surface": "#e8fff0",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#ccf8df",
+                        "on-secondary-fixed-variant": "#713700",
+                        "primary": "#0f5238",
+                        "on-tertiary-fixed": "#271900",
+                        "on-secondary-fixed": "#301400",
+                        "inverse-on-surface": "#cffbe2",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#ff850d",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "xxl": "48px",
+                        "xs": "4px",
+                        "huge": "64px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-1": ["Playfair Display"],
+                        "headline-2": ["Playfair Display"],
+                        "headline-3": ["Playfair Display"],
+                        "body-large": ["Be Vietnam Pro"],
+                        "label-bold": ["Be Vietnam Pro"],
+                        "body-medium": ["Be Vietnam Pro"],
+                        "button": ["Be Vietnam Pro"],
+                        "body-small": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "headline-1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-2": ["36px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-3": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-large": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "body-medium": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "button": ["16px", {"lineHeight": "1", "fontWeight": "600"}],
+                        "body-small": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-medium min-h-screen flex">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest shadow-md flex flex-col py-lg px-md gap-sm z-50 hidden md:flex">
+<div class="mb-xxl px-sm">
+<h1 class="font-headline-2 text-headline-2 text-primary">Kisan Sathi</h1>
+<p class="font-body-small text-body-small text-on-surface-variant">Smart Farming</p>
+</div>
+<nav class="flex-1 flex flex-col gap-xs">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all font-label-bold" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all font-label-bold" href="#">
+<span class="material-symbols-outlined" data-icon="sunny">sunny</span> Weather
+            </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all font-label-bold" href="#">
+<span class="material-symbols-outlined" data-icon="psychiatry">psychiatry</span> Disease Detector
+            </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all font-label-bold" href="#">
+<span class="material-symbols-outlined" data-icon="science">science</span> Soil Analyzer
+            </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all font-label-bold" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span> Chatbot
+            </a>
+<a class="flex items-center gap-md px-md py-sm bg-primary-container text-on-primary-container rounded-lg font-bold transition-all shadow-sm" href="#">
+<span class="material-symbols-outlined" data-icon="agriculture">agriculture</span> Farm Management
+            </a>
+</nav>
+<div class="mt-auto flex flex-col gap-xs border-t border-outline-variant pt-md">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all font-label-bold" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span> Profile
+            </a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all font-label-bold" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span> Settings
+            </a>
+<button class="mt-md bg-secondary text-on-secondary py-sm rounded-full font-button hover:opacity-90 transition-all">
+                Contact Support
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 min-h-screen flex flex-col">
+<!-- TopAppBar Shell -->
+<header class="sticky top-0 z-40 w-full bg-surface shadow-sm flex justify-between items-center px-lg py-sm">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary md:hidden" data-icon="menu">menu</span>
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="pl-10 pr-md py-xs bg-surface-container-low border-none rounded-full focus:ring-2 focus:ring-primary w-64 text-body-small" placeholder="Search farms..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-sm rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="dark_mode">dark_mode</span>
+</button>
+<button class="p-sm rounded-full hover:bg-surface-container-high transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="Farmer Profile Avatar" class="w-full h-full object-cover" data-alt="A close-up professional portrait of a modern farmer wearing a clean denim shirt, smiling warmly against a blurred backdrop of a sun-drenched golden wheat field. The lighting is soft and natural, emphasizing a trustworthy and hardworking character. The overall aesthetic is clean, high-resolution, and perfectly fits a modern light-mode agricultural application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmP8FJHiXalgblMWV_B8enA28UlhKSe1Alj2BX1NRNMaN8QTwx0seISlqY8An-lV12l1Des8BeiJWMHxEdDyCkKZWxyGnSG3InlHxtJjSl1JURX3-6qI2dFV_sHTunY5R8FbHnGnODidePkb1TjXF1l1uVYN5Vi7SqPPiAcIQBL4sG_F-YaiJYoxT0JGPOkTdMyPWfg1W8wmRj9ULFdF-8RPvXEH7werhoy_p1rlGJG27fBqiW2XNG7q3itOVHY5oVc3klFY30h_bG"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<section class="p-lg lg:p-huge flex-1">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-huge">
+<div>
+<h2 class="font-headline-1 text-headline-1 text-primary mb-xs">Farm Management</h2>
+<p class="text-body-large text-on-surface-variant max-w-xl">Oversee your agricultural assets with precision. Track acreage, crop health, and ongoing activities across all your registered plots.</p>
+</div>
+<button class="flex items-center gap-sm bg-primary text-on-primary px-xl py-md rounded-xl font-button shadow-lg hover:scale-105 transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                    Add New Farm
+                </button>
+</div>
+<!-- Bento Grid of Farms -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-lg">
+<!-- Farm Card 1 -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="An expansive, vibrant green rice terrace landscape during the golden hour. The sun sits low on the horizon, casting a warm, atmospheric glow over the water-filled paddies. The composition is wide and cinematic, capturing the lush textures of the crops and the peaceful, high-end agricultural setting of a premium farm management tool." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY4w2Mq4fq_s76e6f8s1OkQAuewtpR8wNL4suNjy6qeJ5ykZO_RQUTJsqmvA_5aoe4a-trJraNeYw4bOywSbtl931m9dKMNGx3a-cKhqKL-O_Tj5vVF-SSW-7tXiE8dRNSRvRvtwrkweGCJeFpoqxmGKWiuEaF9H20pb5UR6aoRFT_-KBwxmFh2HtMxTn9ji7V3zEPHEB5yt9iI0lU_swyCeUPurx2P6xBXtE_euXp3iny1r5WUEdLtALMZIPCptRxXKPBxVfFkXkN"/>
+<div class="absolute top-md right-md bg-white/90 backdrop-blur px-sm py-1 rounded-full text-label-bold text-primary flex items-center gap-xs">
+<span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+                            Active
+                        </div>
+</div>
+<div class="p-lg flex-1 flex flex-col">
+<div class="mb-md">
+<h3 class="font-headline-3 text-headline-3 text-primary">Green Valley Estate</h3>
+<div class="flex items-center gap-xs text-on-surface-variant font-label-bold mt-xs">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+                                Punjab, North Block
+                            </div>
+</div>
+<div class="grid grid-cols-2 gap-md mb-lg">
+<div class="bg-surface-container p-sm rounded-lg">
+<p class="text-body-small text-on-surface-variant">Size</p>
+<p class="font-label-bold text-primary">120 Acres</p>
+</div>
+<div class="bg-surface-container p-sm rounded-lg">
+<p class="text-body-small text-on-surface-variant">Primary Crop</p>
+<p class="font-label-bold text-primary">Basmati Rice</p>
+</div>
+</div>
+<div class="mt-auto flex gap-sm">
+<button class="flex-1 bg-primary-container text-on-primary-container py-sm rounded-lg font-button hover:bg-primary hover:text-on-primary transition-all text-sm">
+                                Manage Crops
+                            </button>
+<button class="flex-1 border border-outline-variant text-on-surface-variant py-sm rounded-lg font-button hover:bg-surface-container-high transition-all text-sm">
+                                View Activities
+                            </button>
+</div>
+</div>
+</div>
+<!-- Farm Card 2 -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A meticulously organized organic vegetable farm featuring straight rows of vibrant kale and lettuce. The soil is rich and dark, and the lighting is bright midday sun, highlighting the crisp textures of the produce. The scene feels modern, technical, and productive, embodying a data-driven approach to smart farming." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGPHCbIzjYZlz3xVfBeAYwVt59e0-aX34TDFipLHN78vHxm_JHYtFdoydUWsYdOfKSkfpva459h20s3wPWIaQ8yQQWsICXsCJayvZhLfL7KuR46RGNLOEZ1aH-jtVc1yECTOZDa4g0ZkzX9382cK1IaNGSi7fxqg6i-UQcRny8kUcbt4nrqpQ2PsS0ZoijURn6xbt9j0M-d7BepGERpBSRoZQD7UUdQTAQZuPZkWk1Rjfsm-TBhZjiKz6fytD2VYwM-ArGhVQq-GWq"/>
+<div class="absolute top-md right-md bg-white/90 backdrop-blur px-sm py-1 rounded-full text-label-bold text-secondary flex items-center gap-xs">
+<span class="w-2 h-2 bg-secondary rounded-full"></span>
+                            Harvesting
+                        </div>
+</div>
+<div class="p-lg flex-1 flex flex-col">
+<div class="mb-md">
+<h3 class="font-headline-3 text-headline-3 text-primary">Sunrise Organic Hub</h3>
+<div class="flex items-center gap-xs text-on-surface-variant font-label-bold mt-xs">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+                                Karnataka, Central Plateau
+                            </div>
+</div>
+<div class="grid grid-cols-2 gap-md mb-lg">
+<div class="bg-surface-container p-sm rounded-lg">
+<p class="text-body-small text-on-surface-variant">Size</p>
+<p class="font-label-bold text-primary">45 Acres</p>
+</div>
+<div class="bg-surface-container p-sm rounded-lg">
+<p class="text-body-small text-on-surface-variant">Primary Crop</p>
+<p class="font-label-bold text-primary">Organic Tomatoes</p>
+</div>
+</div>
+<div class="mt-auto flex gap-sm">
+<button class="flex-1 bg-primary-container text-on-primary-container py-sm rounded-lg font-button hover:bg-primary hover:text-on-primary transition-all text-sm">
+                                Manage Crops
+                            </button>
+<button class="flex-1 border border-outline-variant text-on-surface-variant py-sm rounded-lg font-button hover:bg-surface-container-high transition-all text-sm">
+                                View Activities
+                            </button>
+</div>
+</div>
+</div>
+<!-- Farm Card 3 (Empty/New State Placeholder) -->
+<div class="border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center p-huge text-center group hover:border-primary transition-colors cursor-pointer bg-surface-container-low/50">
+<div class="w-16 h-16 bg-primary-container/20 rounded-full flex items-center justify-center mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-huge text-primary" data-icon="add">add</span>
+</div>
+<h3 class="font-headline-3 text-headline-3 text-primary">New Farm Unit</h3>
+<p class="text-body-small text-on-surface-variant mt-xs">Expand your operations and register a new plot to start tracking health metrics.</p>
+</div>
+</div>
+</section>
+<!-- Footer Shell -->
+<footer class="w-full mt-auto bg-surface-container-lowest border-t border-outline-variant flex flex-col md:flex-row justify-between items-center px-huge py-xl gap-md">
+<div class="flex flex-col items-center md:items-start">
+<span class="font-headline-3 text-headline-3 text-primary">Kisan Sathi</span>
+<p class="font-body-small text-body-small text-on-surface-variant mt-xs">© 2024 Kisan Sathi. All rights reserved.</p>
+</div>
+<div class="flex gap-lg">
+<a class="font-label-bold text-on-surface-variant hover:text-primary underline transition-all" href="#">Privacy Policy</a>
+<a class="font-label-bold text-on-surface-variant hover:text-primary underline transition-all" href="#">Terms of Service</a>
+<a class="font-label-bold text-on-surface-variant hover:text-primary underline transition-all" href="#">Help Center</a>
+</div>
+</footer>
+</main>
+<!-- Mobile Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full bg-surface-container-lowest shadow-[0_-4px_10px_rgba(0,0,0,0.05)] flex justify-around items-center py-sm md:hidden z-50">
+<button class="flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-label-bold">Home</span>
+</button>
+<button class="flex flex-col items-center gap-xs text-primary">
+<span class="material-symbols-outlined" data-icon="agriculture" data-weight="fill">agriculture</span>
+<span class="text-[10px] font-label-bold">Farms</span>
+</button>
+<button class="bg-primary text-on-primary w-12 h-12 rounded-full -mt-8 shadow-lg flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<button class="flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+<span class="text-[10px] font-label-bold">Soil</span>
+</button>
+<button class="flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-label-bold">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple ripple effect or hover logic if needed
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.classList.add('opacity-80', 'scale-95');
+            });
+            button.addEventListener('mouseup', () => {
+                button.classList.remove('opacity-80', 'scale-95');
+            });
+            button.addEventListener('mouseleave', () => {
+                button.classList.remove('opacity-80', 'scale-95');
+            });
+        });
+    </script>
+</body></html>

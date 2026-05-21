@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kisan Sathi | AI Chatbot</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chat-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #bfc9c1;
+            border-radius: 10px;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+        }
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        .typing-dot {
+            animation: bounce-slow 1s infinite ease-in-out;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#e8fff0",
+                        "inverse-primary": "#95d4b3",
+                        "surface-container-low": "#d1fee5",
+                        "tertiary-container": "#7d5800",
+                        "outline-variant": "#bfc9c1",
+                        "secondary-container": "#ff850d",
+                        "inverse-on-surface": "#cffbe2",
+                        "secondary": "#954a00",
+                        "secondary-fixed": "#ffdcc6",
+                        "primary-container": "#2d6a4f",
+                        "surface-container-high": "#c6f2da",
+                        "tertiary-fixed-dim": "#f9bc47",
+                        "on-tertiary-container": "#ffd388",
+                        "surface-dim": "#b8e4cc",
+                        "on-background": "#002114",
+                        "surface": "#e8fff0",
+                        "secondary-fixed-dim": "#ffb784",
+                        "outline": "#707973",
+                        "on-primary-fixed-variant": "#0e5138",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#271900",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#713700",
+                        "background": "#e8fff0",
+                        "surface-container-highest": "#c1ecd4",
+                        "on-surface-variant": "#404943",
+                        "inverse-surface": "#0e3727",
+                        "primary": "#0f5238",
+                        "on-primary-container": "#a8e7c5",
+                        "on-surface": "#002114",
+                        "tertiary": "#5f4200",
+                        "primary-fixed-dim": "#95d4b3",
+                        "on-primary-fixed": "#002114",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#c1ecd4",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#ffdea9",
+                        "surface-container": "#ccf8df",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#5e4100",
+                        "surface-tint": "#2c694e",
+                        "primary-fixed": "#b1f0ce",
+                        "on-secondary-fixed": "#301400",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#602e00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "huge": "64px",
+                        "xxl": "48px",
+                        "lg": "24px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "button": ["Be Vietnam Pro"],
+                        "headline-3": ["Playfair Display"],
+                        "body-large": ["Be Vietnam Pro"],
+                        "headline-2": ["Playfair Display"],
+                        "headline-1": ["Playfair Display"],
+                        "body-small": ["Be Vietnam Pro"],
+                        "label-bold": ["Be Vietnam Pro"],
+                        "body-medium": ["Be Vietnam Pro"],
+                        "headline-1-mobile": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "button": ["16px", {"lineHeight": "1", "fontWeight": "600"}],
+                        "headline-3": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-large": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-2": ["36px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-small": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                        "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "body-medium": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-1-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-medium min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest flex flex-col py-lg px-md gap-sm shadow-md z-50">
+<div class="mb-xl px-sm">
+<h1 class="font-headline-2 text-headline-2 text-primary">Kisan Sathi</h1>
+<p class="font-body-medium text-body-medium text-on-surface-variant" id="nav-subtitle">Smart Farming</p>
+</div>
+<nav class="flex-1 space-y-xs overflow-y-auto">
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-bold text-label-bold nav-item-text">Dashboard</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined">sunny</span>
+<span class="font-label-bold text-label-bold nav-item-text">Weather</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined">psychiatry</span>
+<span class="font-label-bold text-label-bold nav-item-text">Disease Detector</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined">science</span>
+<span class="font-label-bold text-label-bold nav-item-text">Soil Analyzer</span>
+</a>
+<a class="flex items-center gap-md p-md bg-primary-container text-on-primary-container rounded-lg font-bold scale-[0.98] transition-all" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-bold text-label-bold nav-item-text">Chatbot</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined">agriculture</span>
+<span class="font-label-bold text-label-bold nav-item-text">Farm Management</span>
+</a>
+</nav>
+<div class="mt-auto pt-lg border-t border-outline-variant flex flex-col gap-xs">
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-bold text-label-bold nav-item-text">Profile</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-bold text-label-bold nav-item-text">Settings</span>
+</a>
+<button class="mt-md w-full bg-primary text-on-primary py-md rounded-xl font-button text-button hover:opacity-90 transition-opacity" id="contact-support-btn">
+                Contact Support
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 flex h-screen overflow-hidden">
+<!-- Chat History Sidebar -->
+<section class="w-80 bg-surface-container border-r border-outline-variant flex flex-col p-lg gap-lg">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-3 text-headline-3 text-primary" id="history-title">Chat History</h3>
+<button class="p-sm rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">add_comment</span>
+</button>
+</div>
+<div class="space-y-md overflow-y-auto pr-sm chat-scroll">
+<div class="p-md rounded-xl bg-surface-container-lowest shadow-sm border-l-4 border-primary hover:shadow-md cursor-pointer transition-all">
+<p class="font-label-bold text-on-surface">Wheat Rust Query</p>
+<p class="font-body-small text-on-surface-variant mt-xs">2 hours ago</p>
+</div>
+<div class="p-md rounded-xl hover:bg-surface-container-high cursor-pointer transition-all border border-transparent">
+<p class="font-label-bold text-on-surface">Fertilizer Schedule</p>
+<p class="font-body-small text-on-surface-variant mt-xs">Yesterday</p>
+</div>
+</div>
+<div class="mt-auto p-lg rounded-2xl bg-secondary-container text-on-secondary-container relative overflow-hidden group">
+<div class="relative z-10">
+<h4 class="font-label-bold mb-xs" id="pro-insights-label">Pro Insights</h4>
+<p class="text-xs opacity-90 leading-relaxed" id="pro-insights-desc">Upgrade for personalized satellite crop monitoring.</p>
+</div>
+<span class="material-symbols-outlined absolute -bottom-2 -right-2 text-6xl opacity-10 group-hover:scale-110 transition-transform">insights</span>
+</div>
+</section>
+<!-- Main Chat Window -->
+<section class="flex-1 flex flex-col bg-surface relative">
+<header class="w-full h-20 px-huge flex items-center justify-between border-b border-outline-variant glass-effect z-10 sticky top-0">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">smart_toy</span>
+</div>
+<div>
+<h2 class="font-label-bold text-primary" id="ai-assistant-name">Kisan AI Assistant</h2>
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="font-body-small text-on-surface-variant" id="ai-status">Online &amp; Ready</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<!-- Language Toggle -->
+<div class="flex bg-surface-container-high rounded-full p-xs shadow-inner" id="lang-toggle">
+<button class="px-md py-xs rounded-full bg-primary text-on-primary text-xs font-label-bold transition-all" data-lang="en">English</button>
+<button class="px-md py-xs rounded-full text-on-surface-variant text-xs font-label-bold hover:text-primary transition-all" data-lang="hi">हिंदी</button>
+</div>
+<div class="flex gap-sm">
+<button class="p-sm rounded-full hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined">search</span></button>
+<button class="p-sm rounded-full hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+</div>
+</div>
+</header>
+<!-- Conversation Area -->
+<div class="flex-1 overflow-y-auto p-huge space-y-xl chat-scroll" id="chat-window">
+<!-- Initial Message -->
+<div class="flex justify-start animate-fade-in">
+<div class="flex gap-md max-w-[75%]">
+<div class="w-8 h-8 rounded-full bg-primary-container flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-sm">smart_toy</span>
+</div>
+<div class="bg-white p-lg rounded-2xl rounded-tl-xs shadow-sm border border-outline-variant">
+<p class="font-body-medium text-on-surface leading-relaxed" id="welcome-msg">
+                                Namaste! I am your Kisan AI. How can I help you today?
+                            </p>
+<span class="text-[10px] text-on-surface-variant mt-md block">10:24 AM</span>
+</div>
+</div>
+</div>
+<!-- Hidden Typing Indicator -->
+<div class="hidden justify-start" id="typing-indicator">
+<div class="flex gap-md">
+<div class="w-8 h-8 rounded-full bg-primary-container flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-sm">smart_toy</span>
+</div>
+<div class="bg-surface-container-low px-lg py-md rounded-2xl flex gap-xs items-center">
+<span class="w-2 h-2 rounded-full bg-primary/40 typing-dot" style="animation-delay: 0s"></span>
+<span class="w-2 h-2 rounded-full bg-primary/40 typing-dot" style="animation-delay: 0.2s"></span>
+<span class="w-2 h-2 rounded-full bg-primary/40 typing-dot" style="animation-delay: 0.4s"></span>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Area Footer -->
+<footer class="w-full p-lg bg-surface border-t border-outline-variant">
+<div class="max-w-4xl mx-auto space-y-md">
+<!-- Suggestion Chips -->
+<div class="flex flex-wrap gap-sm" id="suggestion-chips">
+<button class="chip px-md py-sm rounded-full bg-surface-container-highest border border-outline-variant text-on-surface-variant text-xs font-label-bold hover:bg-primary-container hover:text-on-primary-container transition-all" data-query="Tomato disease symptoms">Tomato disease symptoms</button>
+<button class="chip px-md py-sm rounded-full bg-surface-container-highest border border-outline-variant text-on-surface-variant text-xs font-label-bold hover:bg-primary-container hover:text-on-primary-container transition-all" data-query="Irrigation tips">Irrigation tips</button>
+<button class="chip px-md py-sm rounded-full bg-surface-container-highest border border-outline-variant text-on-surface-variant text-xs font-label-bold hover:bg-primary-container hover:text-on-primary-container transition-all" data-query="Market prices">Market prices</button>
+</div>
+<!-- Input Cluster -->
+<div class="flex items-center gap-md bg-white p-sm rounded-2xl shadow-lg border border-outline-variant focus-within:ring-2 focus-within:ring-primary transition-all">
+<button class="p-sm rounded-xl hover:bg-surface-container transition-colors text-on-surface-variant" title="Attach Document">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<button class="p-sm rounded-xl hover:bg-surface-container transition-colors text-on-surface-variant" title="Upload Image">
+<span class="material-symbols-outlined">photo_camera</span>
+</button>
+<input class="flex-1 border-none focus:ring-0 font-body-medium text-on-surface py-md" id="chat-input" placeholder="Ask Kisan AI about your crops, pests, or market rates..." type="text"/>
+<div class="flex items-center gap-sm pr-sm">
+<button class="p-sm rounded-xl text-primary hover:bg-primary-container/20 transition-all" id="voice-btn" title="Voice Input">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition-all" id="send-btn">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+</footer>
+</section>
+<!-- Right Side Utility -->
+<section class="w-72 bg-surface-container-low border-l border-outline-variant p-lg flex flex-col gap-lg overflow-y-auto">
+<h3 class="font-label-bold text-primary" id="farm-status-title">Farm Status</h3>
+<div class="space-y-md">
+<div class="p-md rounded-2xl bg-white shadow-sm border border-outline-variant/30 overflow-hidden relative">
+<img alt="Satellite view map of a lush green agricultural plot in Punjab India showing healthy crop distribution and moisture zones." class="absolute inset-0 w-full h-full object-cover opacity-20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc9Qxy22EfJkkvJyQmNMT_-G9wui0wFzYBY4FZrhVuLsprnpXsM6BhjeCPAxxGh7Pyig-ByREIRkvkaE1p-TYYysUYdsslr1ugmnq2CSdAqaq2uqXF7JbjpcC2ZYCP2Jzxq3r6IeS0qoyygL_Mfi_RqJXNKCR8h3CMfFT65dV0iP_gwm61h34JqDqbC83AYfhMc5pvMlhHZ33VeAUZeFkzUzFK8ckILlYcCkt_NltHYivxFKeIAw4BJzqMn17DuV5OGICIhJhfqK9V"/>
+<div class="relative">
+<p class="font-label-bold text-on-surface text-xs">Primary Plot</p>
+<p class="text-[10px] text-on-surface-variant">Mansa, Punjab</p>
+<div class="mt-md flex justify-between items-end">
+<div>
+<span class="text-2xl font-bold text-primary">24°C</span>
+<p class="text-[10px] uppercase tracking-wider font-bold text-on-surface-variant" id="weather-desc">Sunny</p>
+</div>
+<span class="material-symbols-outlined text-primary">wb_sunny</span>
+</div>
+</div>
+</div>
+<div class="p-md rounded-2xl bg-white shadow-sm border border-outline-variant/30">
+<div class="flex items-center justify-between mb-sm">
+<p class="font-label-bold text-xs" id="moisture-label">Soil Moisture</p>
+<span class="text-xs font-bold text-primary">18%</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5">
+<div class="bg-primary h-full rounded-full" style="width: 18%"></div>
+</div>
+<p class="text-[10px] text-on-surface-variant mt-sm" id="irrigation-alert">Critical: Irrigation needed in 48h</p>
+</div>
+<div class="p-md rounded-2xl bg-secondary-fixed text-on-secondary-fixed shadow-sm">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined">trending_up</span>
+<p class="font-label-bold text-xs" id="market-alert-label">Market Alert</p>
+</div>
+<p class="text-xs mt-xs" id="market-alert-desc">Wheat prices up by 4% in local Mandi.</p>
+</div>
+</div>
+<div class="mt-auto">
+<div class="p-lg rounded-2xl bg-primary-container text-on-primary-container">
+<p class="font-label-bold text-sm mb-xs">Kisan Sathi Pro</p>
+<p class="text-xs opacity-80 mb-md" id="pro-desc">Unlock specialized pest prediction models.</p>
+<button class="w-full py-sm bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg text-xs font-label-bold transition-all" id="upgrade-btn">Upgrade Now</button>
+</div>
+</div>
+</section>
+</main>
+<script>
+        const chatWindow = document.getElementById('chat-window');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+        const typingIndicator = document.getElementById('typing-indicator');
+        const langToggle = document.getElementById('lang-toggle');
+        const voiceBtn = document.getElementById('voice-btn');
+        const suggestionChips = document.querySelectorAll('.chip');
+
+        let currentLang = 'en';
+
+        const i18n = {
+            en: {
+                placeholder: "Ask Kisan AI about your crops, pests, or market rates...",
+                navSubtitle: "Smart Farming",
+                historyTitle: "Chat History",
+                welcome: "Namaste! I am your Kisan AI. How can I help you today?",
+                contactSupport: "Contact Support",
+                aiName: "Kisan AI Assistant",
+                aiStatus: "Online & Ready",
+                farmStatus: "Farm Status",
+                weather: "Sunny",
+                moisture: "Soil Moisture",
+                irrigation: "Critical: Irrigation needed in 48h",
+                market: "Market Alert",
+                marketDesc: "Wheat prices up by 4% in local Mandi.",
+                proLabel: "Pro Insights",
+                proDesc: "Upgrade for personalized satellite crop monitoring.",
+                proAction: "Upgrade Now",
+                nav: ["Dashboard", "Weather", "Disease Detector", "Soil Analyzer", "Chatbot", "Farm Management", "Profile", "Settings"],
+                chips: ["Tomato disease symptoms", "Irrigation tips", "Market prices"],
+                responses: [
+                    "That's a great question about crops. Based on your current soil moisture (18%), you should consider early sowing for Wheat.",
+                    "I am analyzing the local market rates for you. Currently, Mustard is trending higher in the Mansa mandi.",
+                    "Symptoms of Tomato Blight include yellowing of lower leaves and dark spots. I recommend a copper-based fungicide.",
+                    "The current weather outlook is sunny for the next 3 days, perfect for harvesting."
+                ]
+            },
+            hi: {
+                placeholder: "किसान AI से अपनी फसलों, कीटों या बाजार दरों के बारे में पूछें...",
+                navSubtitle: "स्मार्ट खेती",
+                historyTitle: "चैट इतिहास",
+                welcome: "नमस्ते! मैं आपका किसान AI हूँ। मैं आज आपकी कैसे मदद कर सकता हूँ?",
+                contactSupport: "सहायता केंद्र",
+                aiName: "किसान AI सहायक",
+                aiStatus: "ऑनलाइन और तैयार",
+                farmStatus: "खेत की स्थिति",
+                weather: "धूप खिली है",
+                moisture: "मिट्टी की नमी",
+                irrigation: "महत्वपूर्ण: 48 घंटों में सिंचाई की आवश्यकता है",
+                market: "बाजार अलर्ट",
+                marketDesc: "स्थानीय मंडी में गेहूं की कीमतों में 4% की वृद्धि हुई है।",
+                proLabel: "प्रो अंतर्दृष्टि",
+                proDesc: "व्यक्तिगत उपग्रह फसल निगरानी के लिए अपग्रेड करें।",
+                proAction: "अभी अपग्रेड करें",
+                nav: ["डैशबोर्ड", "मौसम", "रोग डिटेक्टर", "मिट्टी विश्लेषक", "चैटबॉट", "खेत प्रबंधन", "प्रोफ़ाइल", "सेटिंग्स"],
+                chips: ["टमाटर रोग के लक्षण", "सिंचाई के सुझाव", "बाजार भाव"],
+                responses: [
+                    "फसलों के बारे में यह एक बहुत अच्छा सवाल है। आपकी वर्तमान मिट्टी की नमी (18%) के आधार पर, आपको गेहूं की अगेती बुवाई पर विचार करना चाहिए।",
+                    "मैं आपके लिए स्थानीय बाजार दरों का विश्लेषण कर रहा हूं। वर्तमान में, मानसा मंडी में सरसों का भाव अधिक चल रहा है।",
+                    "टमाटर के झुलसा रोग के लक्षणों में निचली पत्तियों का पीला पड़ना और काले धब्बे शामिल हैं। मैं कॉपर-आधारित कवकनाशी की सलाह देता हूं।",
+                    "अगले 3 दिनों के लिए मौसम का अनुमान धूप वाला है, जो कटाई के लिए उपयुक्त है।"
+                ]
+            }
+        };
+
+        function updateUI() {
+            const strings = i18n[currentLang];
+            chatInput.placeholder = strings.placeholder;
+            document.getElementById('nav-subtitle').textContent = strings.navSubtitle;
+            document.getElementById('history-title').textContent = strings.historyTitle;
+            document.getElementById('contact-support-btn').textContent = strings.contactSupport;
+            document.getElementById('ai-assistant-name').textContent = strings.aiName;
+            document.getElementById('ai-status').textContent = strings.aiStatus;
+            document.getElementById('farm-status-title').textContent = strings.farmStatus;
+            document.getElementById('weather-desc').textContent = strings.weather;
+            document.getElementById('moisture-label').textContent = strings.moisture;
+            document.getElementById('irrigation-alert').textContent = strings.irrigation;
+            document.getElementById('market-alert-label').textContent = strings.market;
+            document.getElementById('market-alert-desc').textContent = strings.marketDesc;
+            document.getElementById('pro-insights-label').textContent = strings.proLabel;
+            document.getElementById('pro-insights-desc').textContent = strings.proDesc;
+            document.getElementById('upgrade-btn').textContent = strings.proAction;
+            
+            const navTexts = document.querySelectorAll('.nav-item-text');
+            navTexts.forEach((el, index) => {
+                if (strings.nav[index]) el.textContent = strings.nav[index];
+            });
+
+            const chips = document.querySelectorAll('.chip');
+            chips.forEach((el, index) => {
+                if (strings.chips[index]) {
+                    el.textContent = strings.chips[index];
+                    el.dataset.query = strings.chips[index];
+                }
+            });
+        }
+
+        langToggle.addEventListener('click', (e) => {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            
+            currentLang = btn.dataset.lang;
+            Array.from(langToggle.children).forEach(b => {
+                b.classList.remove('bg-primary', 'text-on-primary');
+                b.classList.add('text-on-surface-variant');
+            });
+            btn.classList.add('bg-primary', 'text-on-primary');
+            btn.classList.remove('text-on-surface-variant');
+            
+            updateUI();
+        });
+
+        function scrollToBottom() {
+            chatWindow.scrollTo({ top: chatWindow.scrollHeight, behavior: 'smooth' });
+        }
+
+        function createMessage(text, isUser = false) {
+            const msgContainer = document.createElement('div');
+            msgContainer.className = `flex ${isUser ? 'justify-end' : 'justify-start'} animate-fade-in mb-xl`;
+            
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            if (isUser) {
+                msgContainer.innerHTML = `
+                    <div class="max-w-[70%] bg-surface-container-highest p-lg rounded-2xl rounded-tr-xs shadow-sm">
+                        <p class="font-body-medium text-on-surface">${text}</p>
+                        <span class="text-[10px] text-on-surface-variant mt-md block text-right">${time}</span>
+                    </div>
+                `;
+            } else {
+                msgContainer.innerHTML = `
+                    <div class="flex gap-md max-w-[75%]">
+                        <div class="w-8 h-8 rounded-full bg-primary-container flex-shrink-0 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-on-primary-container text-sm">smart_toy</span>
+                        </div>
+                        <div class="bg-white p-lg rounded-2xl rounded-tl-xs shadow-sm border border-outline-variant">
+                            <p class="font-body-medium text-on-surface leading-relaxed">${text}</p>
+                            <span class="text-[10px] text-on-surface-variant mt-md block">${time}</span>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            chatWindow.insertBefore(msgContainer, typingIndicator);
+            scrollToBottom();
+        }
+
+        async function sendMessage(text) {
+            if (!text.trim()) return;
+            
+            createMessage(text, true);
+            chatInput.value = '';
+            
+            // Show typing indicator
+            typingIndicator.classList.remove('hidden');
+            typingIndicator.classList.add('flex');
+            scrollToBottom();
+
+            // Simulate API latency
+            setTimeout(() => {
+                typingIndicator.classList.add('hidden');
+                typingIndicator.classList.remove('flex');
+                
+                const responses = i18n[currentLang].responses;
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                createMessage(randomResponse, false);
+            }, 1500);
+        }
+
+        sendBtn.addEventListener('click', () => sendMessage(chatInput.value));
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage(chatInput.value);
+        });
+
+        suggestionChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                sendMessage(chip.dataset.query);
+            });
+        });
+
+        // Voice Input Simulation (Web Speech API)
+        voiceBtn.addEventListener('click', () => {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                alert("Speech recognition not supported in this browser.");
+                return;
+            }
+
+            const recognition = new SpeechRecognition();
+            recognition.lang = currentLang === 'hi' ? 'hi-IN' : 'en-US';
+            
+            voiceBtn.classList.add('text-error', 'animate-pulse');
+            
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                chatInput.value = transcript;
+                sendMessage(transcript);
+            };
+
+            recognition.onend = () => {
+                voiceBtn.classList.remove('text-error', 'animate-pulse');
+            };
+
+            recognition.onerror = () => {
+                voiceBtn.classList.remove('text-error', 'animate-pulse');
+            };
+
+            recognition.start();
+        });
+
+        // Initial setup
+        updateUI();
+    </script>
+</body></html>

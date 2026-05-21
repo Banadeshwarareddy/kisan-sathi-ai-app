@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | Kisan Sathi</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Be+Vietnam+Pro:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary": "#954a00",
+                      "on-surface-variant": "#404943",
+                      "surface-dim": "#b8e4cc",
+                      "primary-fixed": "#b1f0ce",
+                      "primary-container": "#2d6a4f",
+                      "error-container": "#ffdad6",
+                      "surface-container-high": "#c6f2da",
+                      "secondary-fixed": "#ffdcc6",
+                      "on-primary-fixed": "#002114",
+                      "surface-variant": "#c1ecd4",
+                      "surface-bright": "#e8fff0",
+                      "on-secondary-container": "#602e00",
+                      "inverse-surface": "#0e3727",
+                      "tertiary-container": "#7d5800",
+                      "on-secondary": "#ffffff",
+                      "primary-fixed-dim": "#95d4b3",
+                      "surface-container-highest": "#c1ecd4",
+                      "secondary-fixed-dim": "#ffb784",
+                      "background": "#e8fff0",
+                      "outline-variant": "#bfc9c1",
+                      "tertiary-fixed": "#ffdea9",
+                      "on-tertiary-container": "#ffd388",
+                      "on-surface": "#002114",
+                      "error": "#ba1a1a",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed-variant": "#5e4100",
+                      "surface-tint": "#2c694e",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-container": "#a8e7c5",
+                      "on-background": "#002114",
+                      "tertiary-fixed-dim": "#f9bc47",
+                      "surface-container-low": "#d1fee5",
+                      "tertiary": "#5f4200",
+                      "outline": "#707973",
+                      "inverse-primary": "#95d4b3",
+                      "on-primary-fixed-variant": "#0e5138",
+                      "surface": "#e8fff0",
+                      "on-primary": "#ffffff",
+                      "surface-container": "#ccf8df",
+                      "on-secondary-fixed-variant": "#713700",
+                      "primary": "#0f5238",
+                      "on-tertiary-fixed": "#271900",
+                      "on-secondary-fixed": "#301400",
+                      "inverse-on-surface": "#cffbe2",
+                      "on-tertiary": "#ffffff",
+                      "secondary-container": "#ff850d",
+                      "on-error": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "8px",
+                      "md": "16px",
+                      "lg": "24px",
+                      "xxl": "48px",
+                      "xs": "4px",
+                      "huge": "64px",
+                      "xl": "32px"
+              },
+              "fontFamily": {
+                      "headline-1-mobile": ["Playfair Display"],
+                      "body-large": ["Be Vietnam Pro"],
+                      "label-bold": ["Be Vietnam Pro"],
+                      "headline-1": ["Playfair Display"],
+                      "body-medium": ["Be Vietnam Pro"],
+                      "headline-2": ["Playfair Display"],
+                      "headline-3": ["Playfair Display"],
+                      "button": ["Be Vietnam Pro"],
+                      "body-small": ["Be Vietnam Pro"]
+              },
+              "fontSize": {
+                      "headline-1-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "body-large": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "headline-1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-medium": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-2": ["36px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "headline-3": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "button": ["16px", {"lineHeight": "1", "fontWeight": "600"}],
+                      "body-small": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-medium min-h-screen flex items-center justify-center p-0 md:p-lg">
+<main class="w-full max-w-[1440px] min-h-[800px] flex overflow-hidden bg-surface-container-lowest md:rounded-xl shadow-lg border border-outline-variant/30">
+<!-- Left Side: Illustration Section -->
+<section class="hidden lg:flex lg:w-1/2 relative bg-primary items-end p-huge overflow-hidden">
+<img alt="Lush Farm Sunrise" class="absolute inset-0 w-full h-full object-cover opacity-80" data-alt="A wide-angle landscape photograph of a vast, lush agricultural farm at the break of dawn. The sun is just peeking over the horizon, casting a warm, golden-orange glow across rows of vibrant green crops dripping with morning dew. The lighting is soft and cinematic, highlighting the technical precision of the irrigation systems in the distance. The overall aesthetic is one of growth, stability, and professional modern farming, utilizing a palette of deep forest greens, harvest golds, and soft morning blues." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlCXGVyM-m5dFVvOffr5oMbHg4KSpDnQjqiBraBoiYJvzkNeXgZJAsh-wwo1MdsJq6lDdc2pWKcG_72epKNd39tIBzLbTX8Uyn3_sKKZ3FholXIz690j64qHSGLRouUTE5nngcnESJEzV_eQLIULMUhs_Rd4buT4JhZKZCYvhzJ4ePPOBwgCeCezf46OezKoCr7XfW4G_1mXIIeSd6ZDWpUgxrSz4juvX6WBr1fHfQ_BJxBjQMWOsk6W7sqCvjWHYAmiIQ_GzOtOX-"/>
+<!-- Overlay Content -->
+<div class="relative z-10 glass-card p-xl rounded-xl border border-white/20 max-w-md">
+<h1 class="font-headline-2 text-headline-2 text-primary mb-md">Kisan Sathi</h1>
+<p class="font-body-large text-on-surface-variant leading-relaxed">
+                    Empowering the backbone of our nation with data-driven precision and modern agricultural intelligence.
+                </p>
+<div class="mt-lg flex gap-md">
+<div class="flex flex-col">
+<span class="font-label-bold text-label-bold text-primary">10k+</span>
+<span class="font-body-small text-body-small text-on-surface-variant">Active Farmers</span>
+</div>
+<div class="w-[1px] h-full bg-outline-variant/50"></div>
+<div class="flex flex-col">
+<span class="font-label-bold text-label-bold text-primary">98%</span>
+<span class="font-body-small text-body-small text-on-surface-variant">Crop Accuracy</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Side: Login Form -->
+<section class="w-full lg:w-1/2 flex flex-col justify-center items-center p-md md:p-huge bg-surface-container-lowest">
+<div class="w-full max-w-md">
+<!-- Mobile Branding (Hidden on Desktop) -->
+<div class="lg:hidden mb-xl text-center">
+<h1 class="font-headline-2 text-headline-2 text-primary">Kisan Sathi</h1>
+<p class="font-body-medium text-on-surface-variant">Smart Farming Dashboard</p>
+</div>
+<div class="mb-xl">
+<h2 class="font-headline-3 text-headline-3 text-on-surface mb-xs">Welcome Back</h2>
+<p class="font-body-medium text-on-surface-variant">Please enter your details to access your farm metrics.</p>
+</div>
+<form class="space-y-lg" id="loginForm">
+<!-- Email Field -->
+<div class="space-y-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant" for="email">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">mail</span>
+<input class="w-full h-[52px] pl-huge pr-md rounded-lg border border-outline bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:border-primary transition-all font-body-medium" id="email" name="email" placeholder="name@farm.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant" for="password">Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">lock</span>
+<input class="w-full h-[52px] pl-huge pr-[52px] rounded-lg border border-outline bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:border-primary transition-all font-body-medium" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute right-md top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined" id="passwordIcon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Utilities -->
+<div class="flex items-center justify-between">
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-small text-body-small text-on-surface-variant group-hover:text-primary transition-colors">Remember me</span>
+</label>
+<a class="font-label-bold text-label-bold text-primary hover:underline transition-all" href="#">Forgot password?</a>
+</div>
+<!-- Primary CTA -->
+<button class="w-full h-[56px] bg-primary text-on-primary rounded-xl font-button text-button shadow-md hover:shadow-xl hover:bg-primary-container hover:text-on-primary-container active:scale-[0.98] transition-all flex items-center justify-center gap-sm" type="submit">
+                        Login to Dashboard
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<!-- Divider -->
+<div class="relative flex items-center py-md">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="flex-shrink mx-md font-body-small text-body-small text-outline">OR</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<!-- Social Login (Optional Extra for Professional look) -->
+<button class="w-full h-[52px] border border-outline rounded-xl flex items-center justify-center gap-sm font-button text-on-surface-variant hover:bg-surface-container-low transition-all" type="button">
+<img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtdG915-Xllp4r0z49i4DL47wnHSPc41ipktMbMRyJWD4VAVAnVYzA9zTyETRHD10eHR3iC1iobHjWvu74fPZZ5ySB6nd_SmowLNF-wtbviw3YdC4zUQ5-OD2kX6kwLnhA023voLwHjiDQJ_KdwX6f1MunJzk3YRblIM1WVNeqSKV0ieoozK1O7jui2aTLSNqpkISMKaDzprGNHH6VV1dwG5h6yKhO88dMcD2jk0Ydh_D6Z3suh0DD6fT1PxgSSIRJpvYp9K0w3J-8"/>
+                        Continue with Google
+                    </button>
+</form>
+<!-- Footer Link -->
+<div class="mt-xxl text-center">
+<p class="font-body-medium text-on-surface-variant">
+                        Don't have an account? 
+                        <a class="font-label-bold text-label-bold text-primary hover:underline decoration-2 underline-offset-4" href="#">Create account</a>
+</p>
+</div>
+</div>
+<!-- Footer Small -->
+<footer class="mt-auto pt-huge w-full max-w-md">
+<div class="flex justify-center gap-lg mb-md">
+<a class="font-body-small text-body-small text-outline hover:text-primary" href="#">Help Center</a>
+<a class="font-body-small text-body-small text-outline hover:text-primary" href="#">Privacy</a>
+<a class="font-body-small text-body-small text-outline hover:text-primary" href="#">Terms</a>
+</div>
+<p class="text-center font-body-small text-body-small text-outline">© 2024 Kisan Sathi. All rights reserved.</p>
+</footer>
+</section>
+</main>
+<script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const passwordIcon = document.getElementById('passwordIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordIcon.innerText = 'visibility_off';
+            } else {
+                passwordInput.type = 'password';
+                passwordIcon.innerText = 'visibility';
+            }
+        }
+
+        // Simple feedback for the demo
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> Authenticating...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = originalContent;
+                btn.disabled = false;
+                alert('Authentication service is initializing. Please try again in the full production environment.');
+            }, 1500);
+        });
+    </script>
+</body></html>

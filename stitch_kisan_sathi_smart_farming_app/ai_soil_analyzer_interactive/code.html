@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Soil Analyzer | Kisan Sathi</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Be+Vietnam+Pro:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-bright": "#e8fff0",
+                      "inverse-primary": "#95d4b3",
+                      "surface-container-low": "#d1fee5",
+                      "tertiary-container": "#7d5800",
+                      "outline-variant": "#bfc9c1",
+                      "secondary-container": "#ff850d",
+                      "inverse-on-surface": "#cffbe2",
+                      "secondary": "#954a00",
+                      "secondary-fixed": "#ffdcc6",
+                      "primary-container": "#2d6a4f",
+                      "surface-container-high": "#c6f2da",
+                      "tertiary-fixed-dim": "#f9bc47",
+                      "on-tertiary-container": "#ffd388",
+                      "surface-dim": "#b8e4cc",
+                      "on-background": "#002114",
+                      "surface": "#e8fff0",
+                      "secondary-fixed-dim": "#ffb784",
+                      "outline": "#707973",
+                      "on-primary-fixed-variant": "#0e5138",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed": "#271900",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed-variant": "#713700",
+                      "background": "#e8fff0",
+                      "surface-container-highest": "#c1ecd4",
+                      "on-surface-variant": "#404943",
+                      "inverse-surface": "#0e3727",
+                      "primary": "#0f5238",
+                      "on-primary-container": "#a8e7c5",
+                      "on-surface": "#002114",
+                      "tertiary": "#5f4200",
+                      "primary-fixed-dim": "#95d4b3",
+                      "on-primary-fixed": "#002114",
+                      "on-primary": "#ffffff",
+                      "surface-variant": "#c1ecd4",
+                      "on-error-container": "#93000a",
+                      "tertiary-fixed": "#ffdea9",
+                      "surface-container": "#ccf8df",
+                      "surface-container-lowest": "#ffffff",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed-variant": "#5e4100",
+                      "surface-tint": "#2c694e",
+                      "primary-fixed": "#b1f0ce",
+                      "on-secondary-fixed": "#301400",
+                      "error-container": "#ffdad6",
+                      "on-secondary-container": "#602e00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "8px",
+                      "xl": "32px",
+                      "md": "16px",
+                      "huge": "64px",
+                      "xxl": "48px",
+                      "lg": "24px",
+                      "xs": "4px"
+              },
+              "fontFamily": {
+                      "button": ["Be Vietnam Pro"],
+                      "headline-3": ["Playfair Display"],
+                      "body-large": ["Be Vietnam Pro"],
+                      "headline-2": ["Playfair Display"],
+                      "headline-1": ["Playfair Display"],
+                      "body-small": ["Be Vietnam Pro"],
+                      "label-bold": ["Be Vietnam Pro"],
+                      "body-medium": ["Be Vietnam Pro"],
+                      "headline-1-mobile": ["Playfair Display"]
+              },
+              "fontSize": {
+                      "button": ["16px", {"lineHeight": "1", "fontWeight": "600"}],
+                      "headline-3": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "body-large": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-2": ["36px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "headline-1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-small": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                      "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "body-medium": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-1-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #bfc9c1;
+            border-radius: 3px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #0f5238;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -7px;
+        }
+        .gauge-container {
+            width: 200px;
+            height: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        .gauge-bg {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(#ba1a1a 0deg 60deg, #ff850d 60deg 120deg, #0f5238 120deg 180deg, transparent 180deg);
+        }
+        .gauge-needle {
+            width: 4px;
+            height: 80px;
+            background: #002114;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform-origin: bottom center;
+            transform: translateX(-50%) rotate(-60deg);
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-medium min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="docked full-width top-0 sticky z-40 bg-surface dark:bg-inverse-surface shadow-sm flex justify-between items-center w-full px-lg py-sm">
+<div class="flex items-center gap-md">
+<span class="font-headline-3 text-headline-3 text-primary dark:text-primary-fixed-dim">Kisan Sathi</span>
+</div>
+<div class="hidden md:flex items-center gap-xl">
+<nav class="flex gap-lg">
+<a class="text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors font-label-bold text-label-bold p-xs rounded" href="#">Dashboard</a>
+<a class="text-primary dark:text-primary-fixed-dim border-b-2 border-primary font-label-bold text-label-bold p-xs" href="#">Soil Analyzer</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors font-label-bold text-label-bold p-xs rounded" href="#">Farm Management</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-sm rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<button class="p-sm rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<img alt="Farmer Profile" class="w-10 h-10 rounded-full border-2 border-primary-fixed" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeuM6xCPnSELwacYNoLU6U1XWuXz0E3O7f5NkZpKPZBNMx4lJmZJ4iLnAIEPDutp1HJCpwfyCzcqP3kbiMhKAdAMr40mZfJIb5Eo5oswjM_On7XnflkB7QKf7NKdh_l6miXz-IdlZuxi6EjXdbsrAj-abY4LJ6obUHQv2wdEb28WdX-sNm4O4LMpBpe5ffgBOM400eklweP6O2iAEvfPsm5-OYRgoeRusPYJCpTXPFhWgax8TchE8R_-6N_bT06eYLkIl5yVWaVWqM"/>
+</div>
+</header>
+<div class="flex flex-1">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest dark:bg-inverse-surface shadow-md flex flex-col py-lg px-md gap-sm hidden lg:flex z-30 pt-huge">
+<div class="mb-lg px-sm">
+<h2 class="font-headline-3 text-headline-3 text-primary dark:text-primary-fixed-dim">Kisan Sathi</h2>
+<p class="font-body-small text-body-small text-on-surface-variant">Smart Farming</p>
+</div>
+<nav class="flex-1 flex flex-col gap-xs">
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-bold text-label-bold">Dashboard</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">sunny</span>
+<span class="font-label-bold text-label-bold">Weather</span>
+</a>
+<a class="flex items-center gap-md p-md bg-primary-container text-on-primary-container rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined">science</span>
+<span class="font-label-bold text-label-bold">Soil Analyzer</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">psychiatry</span>
+<span class="font-label-bold text-label-bold">Disease Detector</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-bold text-label-bold">Chatbot</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">agriculture</span>
+<span class="font-label-bold text-label-bold">Farm Management</span>
+</a>
+</nav>
+<div class="border-t border-outline-variant pt-md mt-auto flex flex-col gap-xs">
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high rounded-lg" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-bold text-label-bold">Profile</span>
+</a>
+<button class="w-full bg-primary text-on-primary font-button text-button py-md rounded-xl mt-sm">Contact Support</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 lg:ml-64 p-md md:p-xl lg:p-huge max-w-7xl mx-auto">
+<header class="mb-xl">
+<h1 class="font-headline-1 text-headline-1 text-primary mb-sm">Soil Nutrient Analyzer</h1>
+<p class="font-body-large text-body-large text-on-surface-variant">Input your latest soil test results to receive custom crop and fertilizer recommendations.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+<!-- Input Form Section -->
+<section class="lg:col-span-7 bg-surface-container-lowest p-xl rounded-xl shadow-sm border border-surface-container">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<h2 class="font-headline-3 text-headline-3">Soil Data Entry</h2>
+</div>
+<div class="space-y-lg">
+<!-- NPK Sliders -->
+<div class="space-y-md">
+<div>
+<label class="flex justify-between font-label-bold text-label-bold mb-xs">
+<span>Nitrogen (N)</span>
+<span class="text-primary" id="val-n">45 mg/kg</span>
+</label>
+<input class="accent-primary" id="input-n" max="150" min="0" oninput="updateVal('n', this.value)" type="range" value="45"/>
+</div>
+<div>
+<label class="flex justify-between font-label-bold text-label-bold mb-xs">
+<span>Phosphorus (P)</span>
+<span class="text-primary" id="val-p">30 mg/kg</span>
+</label>
+<input class="accent-primary" id="input-p" max="100" min="0" oninput="updateVal('p', this.value)" type="range" value="30"/>
+</div>
+<div>
+<label class="flex justify-between font-label-bold text-label-bold mb-xs">
+<span>Potassium (K)</span>
+<span class="text-primary" id="val-k">80 mg/kg</span>
+</label>
+<input class="accent-primary" id="input-k" max="250" min="0" oninput="updateVal('k', this.value)" type="range" value="80"/>
+</div>
+</div>
+<!-- Numeric Inputs -->
+<div class="grid grid-cols-2 gap-md pt-md">
+<div>
+<label class="block font-label-bold text-label-bold mb-sm">pH Level (0-14)</label>
+<input class="w-full bg-surface-bright border border-outline-variant rounded-lg p-md focus:ring-2 focus:ring-primary outline-none transition-all" id="input-ph" max="14" min="0" step="0.1" type="number" value="6.5"/>
+</div>
+<div>
+<label class="block font-label-bold text-label-bold mb-sm">Moisture (%)</label>
+<input class="w-full bg-surface-bright border border-outline-variant rounded-lg p-md focus:ring-2 focus:ring-primary outline-none transition-all" id="input-moisture" max="100" min="0" type="number" value="42"/>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary font-button text-button py-lg rounded-xl hover:opacity-90 active:scale-95 transition-all mt-xl shadow-lg shadow-primary-container/20 flex items-center justify-center gap-md" id="calc-btn" onclick="calculateRecommendations()">
+<span>Calculate Recommendations</span>
+</button>
+</div>
+</section>
+<!-- Gauge & Results Summary -->
+<section class="lg:col-span-5 flex flex-col gap-xl">
+<!-- Gauge Card -->
+<div class="bg-surface-container-lowest p-xl rounded-xl shadow-sm border border-surface-container text-center flex flex-col items-center justify-center h-full">
+<h3 class="font-label-bold text-label-bold mb-lg uppercase tracking-wider text-on-surface-variant">Soil Quality Score</h3>
+<div class="gauge-container mb-md">
+<div class="gauge-bg"></div>
+<div class="gauge-needle" id="gauge-needle"></div>
+</div>
+<div class="mt-xs">
+<span class="font-headline-2 text-headline-2 text-primary" id="quality-label">Healthy</span>
+<p class="font-body-small text-body-small text-on-surface-variant mt-sm" id="quality-desc">Your soil is highly suitable for intensive cultivation.</p>
+</div>
+</div>
+<!-- Quick Insight -->
+<div class="bg-secondary-fixed p-xl rounded-xl shadow-sm border border-secondary-fixed-dim">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-secondary">info</span>
+<h3 class="font-label-bold text-label-bold text-on-secondary-fixed">Analysis Insight</h3>
+</div>
+<p class="font-body-medium text-body-medium text-on-secondary-fixed-variant leading-relaxed" id="insight-text">
+                            The nitrogen levels are optimal for cereal crops, but a slight increase in Phosphorus could boost root development for legumes. pH balance is ideal at 6.5.
+                        </p>
+</div>
+</section>
+</div>
+<!-- Recommended Crops Carousel -->
+<section class="mt-huge">
+<div class="flex items-center justify-between mb-lg">
+<h2 class="font-headline-2 text-headline-2 text-on-surface">Recommended Crops</h2>
+<div class="flex gap-sm">
+<button class="p-sm bg-surface-container-high rounded-full hover:bg-surface-dim transition-colors"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="p-sm bg-surface-container-high rounded-full hover:bg-surface-dim transition-colors"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<div class="flex gap-lg overflow-x-auto pb-md no-scrollbar" id="crops-container">
+<!-- Rice Card -->
+<div class="min-w-[280px] bg-white rounded-xl overflow-hidden shadow-sm border border-surface-container hover:shadow-md transition-all group crop-card" data-crop="rice">
+<div class="h-40 bg-surface-container-low overflow-hidden">
+<img alt="Rice field" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvlFvMJlMMxg_jUmD7BxLZMgA-6V5QAv3uIvyjSc16jj6OSBwZg2eBC_c4zqY6JHr0wJrRKdjcpU4ilsWhew5kmZlQ_v9ee8RNxzl4EGQWFUiPP9TwQLrQMhPvI8aN9f5Jo6JPIDzrN2tQGEYFMkRy5fSc5AfOoKwtHWXvKrr76fSTIQVtdT3M1uIO_QaB5dtSNXXZYolgOjSBJMuA8TNRwrKVGqZ1kRMwfnbTajha3KHaBIHYXnZtP6AZZPfGN6HIG6LnCTutx6e3"/>
+</div>
+<div class="p-lg">
+<span class="compatibility-tag font-label-bold text-label-bold text-primary uppercase text-[10px] tracking-widest bg-primary-fixed px-sm py-1 rounded-full">Highly Compatible</span>
+<h3 class="font-headline-3 text-headline-3 mt-sm">Oryza Sativa (Rice)</h3>
+<p class="font-body-small text-body-small text-on-surface-variant mt-xs">Yield Expectation: <span class="yield">4.5</span> Tons/Acre</p>
+</div>
+</div>
+<!-- Wheat Card -->
+<div class="min-w-[280px] bg-white rounded-xl overflow-hidden shadow-sm border border-surface-container hover:shadow-md transition-all group crop-card" data-crop="wheat">
+<div class="h-40 bg-surface-container-low overflow-hidden">
+<img alt="Wheat field" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwa47HLS19O4794IHqZ5SnZVzOaTIKuk1NgmF3t3FSGHHRQTW2zhO2hFTM5PczTBfGwaD9PQ2ljmN7xz0zuoVwnWI1xRyt-TaX79ewZl7Cae3Ua8l-NEYIgHyLi0InawS1iBu6t1-_vaH87GyWdN5moqPajaEXmnyDO5k6Qqwb97eaLTddljiWA5r1CV2NjJW69hfdWIU1Y_LKnnAlhumqlZCzHZsWGKtYNPLFyb0EKYx3hG9U7Web3pHXISLSaZfyJZWl4gxerspH"/>
+</div>
+<div class="p-lg">
+<span class="compatibility-tag font-label-bold text-label-bold text-tertiary uppercase text-[10px] tracking-widest bg-tertiary-fixed px-sm py-1 rounded-full">Neutral Compatibility</span>
+<h3 class="font-headline-3 text-headline-3 mt-sm">Triticum (Wheat)</h3>
+<p class="font-body-small text-body-small text-on-surface-variant mt-xs">Yield Expectation: <span class="yield">2.1</span> Tons/Acre</p>
+</div>
+</div>
+<!-- Cotton Card -->
+<div class="min-w-[280px] bg-white rounded-xl overflow-hidden shadow-sm border border-surface-container hover:shadow-md transition-all group crop-card" data-crop="cotton">
+<div class="h-40 bg-surface-container-low overflow-hidden">
+<img alt="Cotton field" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCewd1vDV6_T6jE6i3jZGtu3iLMBMujv3g19dvBdvRH2deTCZN5B9zTx9vCSyQvCY84g6bWkWegwUKp3nEXbU5hqHuCnro9Dw_LtxIvloo3DHMUYQaexOYy1pNPtG3bITIlkByHgufSik8CuP3jFH0TILbmVv_G-zInUN_5AOl36eooVcUMoqr8ogGUAKQ46vuVkQkxVfhrYMqOgVd29HsMQ7qWxrDSI9EQtLmZNwdQRKHA3r1qkoMNEtQfX9HioO2xJXyCdl9HBWMy"/>
+</div>
+<div class="p-lg">
+<span class="compatibility-tag font-label-bold text-label-bold text-primary uppercase text-[10px] tracking-widest bg-primary-fixed px-sm py-1 rounded-full">Highly Compatible</span>
+<h3 class="font-headline-3 text-headline-3 mt-sm">Gossypium (Cotton)</h3>
+<p class="font-body-small text-body-small text-on-surface-variant mt-xs">Yield Expectation: <span class="yield">1.8</span> Tons/Acre</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Fertilizer Recommendations Table -->
+<section class="mt-huge">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-primary">eco</span>
+<h2 class="font-headline-2 text-headline-2">Fertilizer Recommendations</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high">
+<th class="p-md font-label-bold text-label-bold text-on-surface">Fertilizer Type</th>
+<th class="p-md font-label-bold text-label-bold text-on-surface">Quantity (per Acre)</th>
+<th class="p-md font-label-bold text-label-bold text-on-surface">Timing</th>
+<th class="p-md font-label-bold text-label-bold text-on-surface">Application Method</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant" id="fertilizer-table-body">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-md font-body-medium">Urea (46% N)</td>
+<td class="p-md font-body-medium qty">50 kg</td>
+<td class="p-md font-body-small">Initial Sowing</td>
+<td class="p-md"><span class="bg-surface-container-high px-md py-xs rounded-full text-xs font-label-bold">Broadcasting</span></td>
+</tr>
+<tr class="bg-surface-bright/50 hover:bg-surface-container-low transition-colors">
+<td class="p-md font-body-medium">DAP (18-46-0)</td>
+<td class="p-md font-body-medium qty">25 kg</td>
+<td class="p-md font-body-small">Basal Dose</td>
+<td class="p-md"><span class="bg-surface-container-high px-md py-xs rounded-full text-xs font-label-bold">Soil Placement</span></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-md font-body-medium">MOP (60% K)</td>
+<td class="p-md font-body-medium qty">15 kg</td>
+<td class="p-md font-body-small">Top Dressing</td>
+<td class="p-md"><span class="bg-surface-container-high px-md py-xs rounded-full text-xs font-label-bold">Drip/Broadcast</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Bottom Actions -->
+<div class="mt-huge flex flex-col md:flex-row gap-lg items-center justify-between bg-surface-container-lowest p-xl rounded-xl border border-surface-container shadow-sm">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">Analysis Report Ready</p>
+<p class="font-body-small text-body-small text-on-surface-variant">Generated on Oct 24, 2024 • Report ID: #KS-2024-91</p>
+</div>
+</div>
+<button class="flex items-center gap-md bg-secondary text-on-secondary font-button text-button px-huge py-md rounded-xl hover:opacity-90 active:scale-95 transition-all shadow-md" onclick="exportReport()">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+                    Export to PDF
+                </button>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full mt-huge bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant flex flex-col md:flex-row justify-between items-center px-huge py-xl">
+<div class="flex flex-col gap-xs mb-md md:mb-0">
+<span class="font-headline-3 text-headline-3 text-primary">Kisan Sathi</span>
+<p class="font-body-small text-body-small text-on-surface-variant">Empowering farmers with data-driven intelligence.</p>
+</div>
+<div class="flex gap-xl mb-md md:mb-0">
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim underline transition-all font-label-bold text-label-bold" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim underline transition-all font-label-bold text-label-bold" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim underline transition-all font-label-bold text-label-bold" href="#">Help Center</a>
+</div>
+<p class="font-body-small text-body-small text-on-surface-variant">© 2024 Kisan Sathi. All rights reserved.</p>
+</footer>
+<script>
+        function updateVal(type, val) {
+            const el = document.getElementById(`val-${type}`);
+            el.innerText = `${val} mg/kg`;
+        }
+
+        function calculateRecommendations() {
+            const btn = document.getElementById('calc-btn');
+            const originalContent = btn.innerHTML;
+            
+            // Set Loading State
+            btn.innerHTML = `
+                <span class="animate-spin material-symbols-outlined">sync</span>
+                <span>Saving Report...</span>
+            `;
+            btn.disabled = true;
+
+            // Simulate calculation delay
+            setTimeout(() => {
+                const n = parseInt(document.getElementById('input-n').value);
+                const p = parseInt(document.getElementById('input-p').value);
+                const k = parseInt(document.getElementById('input-k').value);
+                const ph = parseFloat(document.getElementById('input-ph').value);
+                const moisture = parseInt(document.getElementById('input-moisture').value);
+
+                // 1. Calculate Score (Simplified logic)
+                // Ideal ranges: N (40-100), P (25-50), K (70-200), pH (6-7.5), Moisture (40-60)
+                let score = 0;
+                if (n >= 40 && n <= 100) score += 20;
+                if (p >= 25 && p <= 50) score += 20;
+                if (k >= 70 && k <= 200) score += 20;
+                if (ph >= 6.0 && ph <= 7.5) score += 20;
+                if (moisture >= 30 && moisture <= 70) score += 20;
+
+                updateGauge(score);
+                updateInsights(n, p, k, ph);
+                updateCrops(n, p, k, ph);
+                updateFertilizers(n, p, k);
+
+                // Reset Button
+                btn.innerHTML = originalContent;
+                btn.disabled = false;
+            }, 1200);
+        }
+
+        function updateGauge(score) {
+            const needle = document.getElementById('gauge-needle');
+            const label = document.getElementById('quality-label');
+            const desc = document.getElementById('quality-desc');
+            
+            // Map score (0-100) to rotation (-60 to 60 deg)
+            const rotation = (score / 100) * 120 - 60;
+            needle.style.transform = `translateX(-50%) rotate(${rotation}deg)`;
+
+            if (score >= 80) {
+                label.innerText = "Healthy";
+                label.className = "font-headline-2 text-headline-2 text-primary";
+                desc.innerText = "Your soil is highly suitable for intensive cultivation.";
+            } else if (score >= 40) {
+                label.innerText = "Neutral";
+                label.className = "font-headline-2 text-headline-2 text-secondary";
+                desc.innerText = "Soil needs moderate supplementation for optimal yield.";
+            } else {
+                label.innerText = "Poor";
+                label.className = "font-headline-2 text-headline-2 text-error";
+                desc.innerText = "Immediate nutrient restoration is recommended.";
+            }
+        }
+
+        function updateInsights(n, p, k, ph) {
+            const insightText = document.getElementById('insight-text');
+            let insight = "";
+
+            if (ph < 6) insight += "Soil is acidic. Consider adding lime to increase pH. ";
+            else if (ph > 7.5) insight += "Soil is alkaline. Add sulfur or organic mulch to lower pH. ";
+            else insight += "pH balance is ideal at " + ph + ". ";
+
+            if (n < 40) insight += "Nitrogen levels are low, impacting vegetative growth. ";
+            if (p < 25) insight += "Phosphorus is deficient, which may hinder root development. ";
+            if (k < 70) insight += "Potassium boost could improve disease resistance.";
+
+            if (insight === "") insight = "All major indicators are within optimal ranges for most tropical crops.";
+            insightText.innerText = insight;
+        }
+
+        function updateCrops(n, p, k, ph) {
+            const cards = document.querySelectorAll('.crop-card');
+            cards.forEach(card => {
+                const type = card.dataset.crop;
+                const tag = card.querySelector('.compatibility-tag');
+                const yieldEl = card.querySelector('.yield');
+                
+                let isCompatible = false;
+                if (type === 'rice') {
+                    isCompatible = (ph >= 5.5 && ph <= 7.5 && n >= 30);
+                    yieldEl.innerText = (isCompatible ? (4 + Math.random()).toFixed(1) : (2 + Math.random()).toFixed(1));
+                } else if (type === 'wheat') {
+                    isCompatible = (ph >= 6.0 && ph <= 7.5 && n >= 60);
+                    yieldEl.innerText = (isCompatible ? (2.5 + Math.random()).toFixed(1) : (1.2 + Math.random()).toFixed(1));
+                } else if (type === 'cotton') {
+                    isCompatible = (ph >= 5.8 && ph <= 8.0 && k >= 100);
+                    yieldEl.innerText = (isCompatible ? (1.8 + Math.random()).toFixed(1) : (0.8 + Math.random()).toFixed(1));
+                }
+
+                if (isCompatible) {
+                    tag.innerText = "Highly Compatible";
+                    tag.className = "compatibility-tag font-label-bold text-label-bold text-primary uppercase text-[10px] tracking-widest bg-primary-fixed px-sm py-1 rounded-full";
+                } else {
+                    tag.innerText = "Neutral Compatibility";
+                    tag.className = "compatibility-tag font-label-bold text-label-bold text-tertiary uppercase text-[10px] tracking-widest bg-tertiary-fixed px-sm py-1 rounded-full";
+                }
+            });
+        }
+
+        function updateFertilizers(n, p, k) {
+            const rows = document.querySelectorAll('#fertilizer-table-body tr');
+            
+            // Urea (Nitrogen)
+            const ureaQty = Math.max(0, 80 - n);
+            rows[0].querySelector('.qty').innerText = `${ureaQty} kg`;
+
+            // DAP (Phosphorus)
+            const dapQty = Math.max(0, 50 - p);
+            rows[1].querySelector('.qty').innerText = `${dapQty} kg`;
+
+            // MOP (Potassium)
+            const mopQty = Math.max(0, 100 - k);
+            rows[2].querySelector('.qty').innerText = `${mopQty} kg`;
+        }
+
+        function exportReport() {
+            // Trigger browser print dialog for simulated PDF export
+            window.print();
+        }
+
+        // Initialize listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initial gauge state
+            const needle = document.getElementById('gauge-needle');
+            setTimeout(() => {
+                needle.style.transform = `translateX(-50%) rotate(45deg)`;
+            }, 300);
+
+            // Add change listeners to all inputs to trigger recalc hint if needed (optional UX)
+            const inputs = ['input-n', 'input-p', 'input-k', 'input-ph', 'input-moisture'];
+            inputs.forEach(id => {
+                document.getElementById(id).addEventListener('change', () => {
+                    document.getElementById('calc-btn').classList.add('animate-pulse');
+                });
+            });
+            
+            document.getElementById('calc-btn').addEventListener('click', () => {
+                document.getElementById('calc-btn').classList.remove('animate-pulse');
+            });
+        });
+    </script>
+</body></html>

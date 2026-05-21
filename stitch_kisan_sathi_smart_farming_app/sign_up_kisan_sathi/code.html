@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Join Kisan Sathi | Smart Farming Signup</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Be+Vietnam+Pro:wght@400;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#954a00",
+                        "on-surface-variant": "#404943",
+                        "surface-dim": "#b8e4cc",
+                        "primary-fixed": "#b1f0ce",
+                        "primary-container": "#2d6a4f",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#c6f2da",
+                        "secondary-fixed": "#ffdcc6",
+                        "on-primary-fixed": "#002114",
+                        "surface-variant": "#c1ecd4",
+                        "surface-bright": "#e8fff0",
+                        "on-secondary-container": "#602e00",
+                        "inverse-surface": "#0e3727",
+                        "tertiary-container": "#7d5800",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed-dim": "#95d4b3",
+                        "surface-container-highest": "#c1ecd4",
+                        "secondary-fixed-dim": "#ffb784",
+                        "background": "#e8fff0",
+                        "outline-variant": "#bfc9c1",
+                        "tertiary-fixed": "#ffdea9",
+                        "on-tertiary-container": "#ffd388",
+                        "on-surface": "#002114",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#5e4100",
+                        "surface-tint": "#2c694e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#a8e7c5",
+                        "on-background": "#002114",
+                        "tertiary-fixed-dim": "#f9bc47",
+                        "surface-container-low": "#d1fee5",
+                        "tertiary": "#5f4200",
+                        "outline": "#707973",
+                        "inverse-primary": "#95d4b3",
+                        "on-primary-fixed-variant": "#0e5138",
+                        "surface": "#e8fff0",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#ccf8df",
+                        "on-secondary-fixed-variant": "#713700",
+                        "primary": "#0f5238",
+                        "on-tertiary-fixed": "#271900",
+                        "on-secondary-fixed": "#301400",
+                        "inverse-on-surface": "#cffbe2",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#ff850d",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "xxl": "48px",
+                        "xs": "4px",
+                        "huge": "64px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-1-mobile": ["Playfair Display"],
+                        "body-large": ["Be Vietnam Pro"],
+                        "label-bold": ["Be Vietnam Pro"],
+                        "headline-1": ["Playfair Display"],
+                        "body-medium": ["Be Vietnam Pro"],
+                        "headline-2": ["Playfair Display"],
+                        "headline-3": ["Playfair Display"],
+                        "button": ["Be Vietnam Pro"],
+                        "body-small": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "headline-1-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-large": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "headline-1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-medium": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-2": ["36px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-3": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "button": ["16px", {"lineHeight": "1", "fontWeight": "600"}],
+                        "body-small": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .step-active { @apply bg-primary text-on-primary ring-4 ring-primary-container; }
+        .step-complete { @apply bg-primary-container text-on-primary-container; }
+        .step-inactive { @apply bg-surface-container-high text-on-surface-variant; }
+        
+        .wizard-card {
+            box-shadow: 0px 4px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .fade-enter { opacity: 0; transform: translateY(10px); }
+        .fade-exit { opacity: 0; transform: translateY(-10px); }
+        
+        input:focus {
+            box-shadow: 0 0 0 2px rgba(15, 82, 56, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-background font-body-medium text-on-background min-h-screen flex flex-col">
+<!-- Top Navigation (Shell Implementation - Navigation Suppressed for Onboarding) -->
+<header class="docked full-width top-0 sticky z-40 bg-surface shadow-sm flex justify-between items-center w-full px-lg py-sm">
+<div class="font-headline-3 text-headline-3 text-primary">Kisan Sathi</div>
+<div class="flex items-center gap-md">
+<span class="font-label-bold text-label-bold text-on-surface-variant hidden md:block">Need help?</span>
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-high p-sm rounded-full transition-colors">help</button>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center justify-center px-md py-xxl">
+<!-- Progress Indicator -->
+<div class="w-full max-w-2xl mb-xl">
+<div class="flex items-center justify-between relative">
+<div class="absolute top-1/2 left-0 w-full h-0.5 bg-surface-container-high -translate-y-1/2 z-0"></div>
+<div class="absolute top-1/2 left-0 h-0.5 bg-primary -translate-y-1/2 z-0 transition-all duration-500" id="progress-line" style="width: 0%"></div>
+<div class="relative z-10 flex flex-col items-center gap-xs">
+<div class="w-10 h-10 rounded-full flex items-center justify-center step-active transition-all duration-300" id="step-dot-1">
+<span class="font-label-bold text-label-bold" id="step-icon-1">1</span>
+</div>
+<span class="font-label-bold text-label-bold text-primary">Personal</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-xs">
+<div class="w-10 h-10 rounded-full flex items-center justify-center step-inactive transition-all duration-300" id="step-dot-2">
+<span class="font-label-bold text-label-bold" id="step-icon-2">2</span>
+</div>
+<span class="font-label-bold text-label-bold text-on-surface-variant">Farm Details</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-xs">
+<div class="w-10 h-10 rounded-full flex items-center justify-center step-inactive transition-all duration-300" id="step-dot-3">
+<span class="font-label-bold text-label-bold" id="step-icon-3">3</span>
+</div>
+<span class="font-label-bold text-label-bold text-on-surface-variant">Verification</span>
+</div>
+</div>
+</div>
+<!-- Wizard Card -->
+<div class="wizard-card bg-surface-container-lowest rounded-xl p-lg md:p-xl w-full max-w-2xl border border-outline-variant/30">
+<form id="signup-form">
+<!-- Step 1: Personal Info -->
+<div class="space-y-lg" id="step-content-1">
+<div class="space-y-xs">
+<h1 class="font-headline-2 text-headline-2 text-primary">Grow with Us</h1>
+<p class="font-body-medium text-on-surface-variant">Let's start with your basic information to set up your digital farm profile.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="font-label-bold text-label-bold text-on-surface">Full Name</label>
+<input class="w-full h-12 rounded-lg border-outline-variant bg-surface-container-lowest px-md focus:border-primary focus:ring-0 outline-none transition-all" placeholder="e.g. Rajesh Kumar" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-bold text-label-bold text-on-surface">Email Address</label>
+<input class="w-full h-12 rounded-lg border-outline-variant bg-surface-container-lowest px-md focus:border-primary focus:ring-0 outline-none transition-all" placeholder="rajesh@farmmail.com" type="email"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-bold text-label-bold text-on-surface">Phone Number</label>
+<div class="relative">
+<span class="absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">+91</span>
+<input class="w-full h-12 rounded-lg border-outline-variant bg-surface-container-lowest pl-12 pr-md focus:border-primary focus:ring-0 outline-none transition-all" placeholder="9876543210" type="tel"/>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-bold text-label-bold text-on-surface">Password</label>
+<input class="w-full h-12 rounded-lg border-outline-variant bg-surface-container-lowest px-md focus:border-primary focus:ring-0 outline-none transition-all" placeholder="Min 8 characters" type="password"/>
+</div>
+</div>
+</div>
+<!-- Step 2: Farm Details -->
+<div class="hidden space-y-lg" id="step-content-2">
+<div class="space-y-xs">
+<h1 class="font-headline-2 text-headline-2 text-primary">Your Farm details</h1>
+<p class="font-body-medium text-on-surface-variant">This information helps us provide tailored weather alerts and crop advice.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-xs md:col-span-2">
+<label class="font-label-bold text-label-bold text-on-surface">Farm Location</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">location_on</span>
+<input class="w-full h-12 rounded-lg border-outline-variant bg-surface-container-lowest pl-12 pr-md focus:border-primary focus:ring-0 outline-none transition-all" placeholder="Village, District, State" type="text"/>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-bold text-label-bold text-on-surface">Farm Size (Acres)</label>
+<input class="w-full h-12 rounded-lg border-outline-variant bg-surface-container-lowest px-md focus:border-primary focus:ring-0 outline-none transition-all" placeholder="e.g. 5.5" type="number"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-bold text-label-bold text-on-surface">Primary Crops</label>
+<select class="w-full h-12 rounded-lg border-outline-variant bg-surface-container-lowest px-md focus:border-primary focus:ring-0 outline-none transition-all">
+<option value="">Select Primary Crop</option>
+<option>Rice (Paddy)</option>
+<option>Wheat</option>
+<option>Maize (Corn)</option>
+<option>Cotton</option>
+<option>Sugarcane</option>
+</select>
+</div>
+</div>
+<div class="p-md bg-surface-container-low rounded-lg flex gap-md items-start">
+<span class="material-symbols-outlined text-primary mt-xs">info</span>
+<p class="font-body-small text-body-small text-on-surface-variant">You can add multiple crops and plot-specific details later in the Dashboard.</p>
+</div>
+</div>
+<!-- Step 3: Verification -->
+<div class="hidden space-y-lg" id="step-content-3">
+<div class="space-y-xs text-center">
+<h1 class="font-headline-2 text-headline-2 text-primary">Final Verification</h1>
+<p class="font-body-medium text-on-surface-variant">Help us build a trusted community of verified farmers.</p>
+</div>
+<div class="flex flex-col md:flex-row gap-lg items-center py-md">
+<!-- Profile Photo Placeholder -->
+<div class="relative group">
+<div class="w-32 h-32 rounded-full overflow-hidden border-4 border-white shadow-md bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:hidden">person</span>
+<div class="hidden group-hover:flex absolute inset-0 bg-black/20 items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined text-white">add_a_photo</span>
+</div>
+<img class="w-full h-full object-cover hidden" data-alt="A portrait of a proud Indian farmer standing in a golden wheat field during the magic hour. The lighting is warm and natural, highlighting the farmer's weathered but hopeful expression. The image is professional and high-resolution, embodying a modern agricultural brand identity with organic greens and warm sun-drenched earth tones." id="preview-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZLhgTi_2Js5MNElymSUoLBZVDCCKXSGLTsqv57tBKF2fdIMqzRocwDhAHkZvGW6_NF6Zat0S9IvH5ftDllctAOOxxK0fCQEFodkYM2lIYmwXpWOIJrQRMrfxkRp_P2JveuQc_YneeUNTy1wRhlNJvK_N4N86ILGPOZZorBjffqo0PYxsQpdWN58nd7eC0zTPO9MtT1DVo3mLdPv7wT7xKOA3Xo3VQvexjTaBcqU_9UiGpXekZUa6tiCRnjjmGvTs0wibVeU50tVeF"/>
+</div>
+<label class="absolute -bottom-2 right-0 bg-primary text-on-primary p-xs rounded-full shadow-lg cursor-pointer">
+<span class="material-symbols-outlined text-sm">edit</span>
+<input class="hidden" type="file"/>
+</label>
+</div>
+<div class="flex-grow space-y-md w-full">
+<div class="p-lg border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center gap-sm bg-surface hover:border-primary transition-all cursor-pointer group">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant group-hover:text-primary transition-colors">badge</span>
+<div class="text-center">
+<p class="font-label-bold text-label-bold text-on-surface">Upload Identity Document</p>
+<p class="font-body-small text-body-small text-on-surface-variant">Aadhaar Card, PAN Card, or Voter ID (PDF/JPG)</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-md rounded-lg flex items-center gap-md">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<p class="font-body-small text-body-small text-on-surface-variant">Your data is encrypted and used only for internal verification purposes. We never share your ID with third parties.</p>
+</div>
+</div>
+<!-- Navigation Buttons -->
+<div class="mt-xl pt-lg border-t border-outline-variant/30 flex justify-between items-center">
+<button class="hidden font-button text-button text-on-surface-variant hover:text-primary flex items-center gap-xs px-md py-sm rounded-lg transition-all" id="prev-btn" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+                        Back
+                    </button>
+<div class="flex-grow"></div>
+<button class="font-button text-button bg-primary text-on-primary px-huge h-12 rounded-full flex items-center gap-sm hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-primary/20" id="next-btn" type="button">
+                        Continue
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Success Modal (Hidden by default) -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center px-md bg-black/40 backdrop-blur-sm" id="success-modal">
+<div class="bg-surface-container-lowest p-xl rounded-xl max-w-sm w-full text-center space-y-lg shadow-2xl scale-95 opacity-0 transition-all duration-300">
+<div class="w-20 h-20 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center mx-auto">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="space-y-xs">
+<h2 class="font-headline-3 text-headline-3 text-primary">Registration Success!</h2>
+<p class="font-body-medium text-on-surface-variant">Welcome to the Kisan Sathi community. Your digital farm is ready.</p>
+</div>
+<button class="w-full bg-primary text-on-primary h-12 rounded-full font-button text-button hover:opacity-90 transition-all" onclick="window.location.reload()">
+                    Go to Dashboard
+                </button>
+</div>
+</div>
+</main>
+<!-- Footer (Shell Implementation) -->
+<footer class="w-full mt-auto bg-surface-container-lowest border-t border-outline-variant flex flex-col md:flex-row justify-between items-center w-full px-huge py-xl gap-md">
+<span class="font-body-small text-body-small text-on-surface-variant">© 2024 Kisan Sathi. All rights reserved.</span>
+<div class="flex gap-lg">
+<a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary underline transition-all" href="#">Privacy Policy</a>
+<a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary underline transition-all" href="#">Terms of Service</a>
+<a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary underline transition-all" href="#">Help Center</a>
+</div>
+</footer>
+<script>
+        let currentStep = 1;
+        const totalSteps = 3;
+
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const progressLine = document.getElementById('progress-line');
+        const successModal = document.getElementById('success-modal');
+
+        function updateUI() {
+            // Update step visibility
+            for (let i = 1; i <= totalSteps; i++) {
+                const content = document.getElementById(`step-content-${i}`);
+                const dot = document.getElementById(`step-dot-${i}`);
+                const icon = document.getElementById(`step-icon-${i}`);
+                const label = dot.nextElementSibling;
+
+                if (i === currentStep) {
+                    content.classList.remove('hidden');
+                    content.classList.add('fade-enter');
+                    dot.className = 'w-10 h-10 rounded-full flex items-center justify-center step-active transition-all duration-300';
+                    icon.innerHTML = i;
+                    label.classList.remove('text-on-surface-variant');
+                    label.classList.add('text-primary');
+                } else if (i < currentStep) {
+                    content.classList.add('hidden');
+                    dot.className = 'w-10 h-10 rounded-full flex items-center justify-center step-complete transition-all duration-300';
+                    icon.innerHTML = `<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">check</span>`;
+                    label.classList.remove('text-primary');
+                    label.classList.add('text-on-surface-variant');
+                } else {
+                    content.classList.add('hidden');
+                    dot.className = 'w-10 h-10 rounded-full flex items-center justify-center step-inactive transition-all duration-300';
+                    icon.innerHTML = i;
+                    label.classList.remove('text-primary');
+                    label.classList.add('text-on-surface-variant');
+                }
+            }
+
+            // Update Progress Line
+            const progress = ((currentStep - 1) / (totalSteps - 1)) * 100;
+            progressLine.style.width = `${progress}%`;
+
+            // Update Buttons
+            if (currentStep === 1) {
+                prevBtn.classList.add('hidden');
+            } else {
+                prevBtn.classList.remove('hidden');
+            }
+
+            if (currentStep === totalSteps) {
+                nextBtn.innerHTML = `Complete Registration <span class="material-symbols-outlined">done_all</span>`;
+            } else {
+                nextBtn.innerHTML = `Continue <span class="material-symbols-outlined">arrow_forward</span>`;
+            }
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateUI();
+            } else {
+                // Final Submission
+                successModal.classList.remove('hidden');
+                setTimeout(() => {
+                    const modalContent = successModal.querySelector('div');
+                    modalContent.classList.remove('scale-95', 'opacity-0');
+                    modalContent.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 1) {
+                currentStep--;
+                updateUI();
+            }
+        });
+
+        // Simple form validation micro-interaction
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.01]');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+    </script>
+</body></html>

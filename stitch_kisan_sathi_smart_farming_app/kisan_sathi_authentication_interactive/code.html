@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Authentication | Kisan Sathi</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Be+Vietnam+Pro:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .step-active { @apply bg-primary text-on-primary ring-4 ring-primary-container; }
+        .step-complete { @apply bg-primary-container text-on-primary-container; }
+        .step-inactive { @apply bg-surface-container-high text-on-surface-variant; }
+        
+        .fade-enter { animation: fadeIn 0.3s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .shake { animation: shake 0.4s ease-in-out; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary": "#954a00",
+                      "on-surface-variant": "#404943",
+                      "surface-dim": "#b8e4cc",
+                      "primary-fixed": "#b1f0ce",
+                      "primary-container": "#2d6a4f",
+                      "error-container": "#ffdad6",
+                      "surface-container-high": "#c6f2da",
+                      "secondary-fixed": "#ffdcc6",
+                      "on-primary-fixed": "#002114",
+                      "surface-variant": "#c1ecd4",
+                      "surface-bright": "#e8fff0",
+                      "on-secondary-container": "#602e00",
+                      "inverse-surface": "#0e3727",
+                      "tertiary-container": "#7d5800",
+                      "on-secondary": "#ffffff",
+                      "primary-fixed-dim": "#95d4b3",
+                      "surface-container-highest": "#c1ecd4",
+                      "secondary-fixed-dim": "#ffb784",
+                      "background": "#e8fff0",
+                      "outline-variant": "#bfc9c1",
+                      "tertiary-fixed": "#ffdea9",
+                      "on-tertiary-container": "#ffd388",
+                      "on-surface": "#002114",
+                      "error": "#ba1a1a",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed-variant": "#5e4100",
+                      "surface-tint": "#2c694e",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-container": "#a8e7c5",
+                      "on-background": "#002114",
+                      "tertiary-fixed-dim": "#f9bc47",
+                      "surface-container-low": "#d1fee5",
+                      "tertiary": "#5f4200",
+                      "outline": "#707973",
+                      "inverse-primary": "#95d4b3",
+                      "on-primary-fixed-variant": "#0e5138",
+                      "surface": "#e8fff0",
+                      "on-primary": "#ffffff",
+                      "surface-container": "#ccf8df",
+                      "on-secondary-fixed-variant": "#713700",
+                      "primary": "#0f5238",
+                      "on-tertiary-fixed": "#271900",
+                      "on-secondary-fixed": "#301400",
+                      "inverse-on-surface": "#cffbe2",
+                      "on-tertiary": "#ffffff",
+                      "secondary-container": "#ff850d",
+                      "on-error": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "8px",
+                      "md": "16px",
+                      "lg": "24px",
+                      "xxl": "48px",
+                      "xs": "4px",
+                      "huge": "64px",
+                      "xl": "32px"
+              },
+              "fontFamily": {
+                      "headline-1-mobile": ["Playfair Display"],
+                      "body-large": ["Be Vietnam Pro"],
+                      "label-bold": ["Be Vietnam Pro"],
+                      "headline-1": ["Playfair Display"],
+                      "body-medium": ["Be Vietnam Pro"],
+                      "headline-2": ["Playfair Display"],
+                      "headline-3": ["Playfair Display"],
+                      "button": ["Be Vietnam Pro"],
+                      "body-small": ["Be Vietnam Pro"]
+              },
+              "fontSize": {
+                      "headline-1-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "body-large": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "headline-1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-medium": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-2": ["36px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "headline-3": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "button": ["16px", {"lineHeight": "1", "fontWeight": "600"}],
+                      "body-small": ["14px", {"lineHeight": "1.4", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-medium min-h-screen flex items-center justify-center p-0 md:p-lg">
+<main class="w-full max-w-[1440px] min-h-[800px] flex flex-col md:flex-row overflow-hidden bg-surface-container-lowest md:rounded-xl shadow-lg border border-outline-variant/30">
+<!-- Left Side: Illustration Section (Persistent across Login/SignUp) -->
+<section class="hidden lg:flex lg:w-1/2 relative bg-primary items-end p-huge overflow-hidden">
+<img alt="Lush Farm Sunrise" class="absolute inset-0 w-full h-full object-cover opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlCXGVyM-m5dFVvOffr5oMbHg4KSpDnQjqiBraBoiYJvzkNeXgZJAsh-wwo1MdsJq6lDdc2pWKcG_72epKNd39tIBzLbTX8Uyn3_sKKZ3FholXIz690j64qHSGLRouUTE5nngcnESJEzV_eQLIULMUhs_Rd4buT4JhZKZCYvhzJ4ePPOBwgCeCezf46OezKoCr7XfW4G_1mXIIeSd6ZDWpUgxrSz4juvX6WBr1fHfQ_BJxBjQMWOsk6W7sqCvjWHYAmiIQ_GzOtOX-"/>
+<!-- Overlay Content -->
+<div class="relative z-10 glass-card p-xl rounded-xl border border-white/20 max-w-md">
+<h1 class="font-headline-2 text-headline-2 text-primary mb-md">Kisan Sathi</h1>
+<p class="font-body-large text-on-surface-variant leading-relaxed">
+                Empowering the backbone of our nation with data-driven precision and modern agricultural intelligence.
+            </p>
+<div class="mt-lg flex gap-md">
+<div class="flex flex-col">
+<span class="font-label-bold text-label-bold text-primary">10k+</span>
+<span class="font-body-small text-body-small text-on-surface-variant">Active Farmers</span>
+</div>
+<div class="w-[1px] h-full bg-outline-variant/50"></div>
+<div class="flex flex-col">
+<span class="font-label-bold text-label-bold text-primary">98%</span>
+<span class="font-body-small text-body-small text-on-surface-variant">Crop Accuracy</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Side: Content Area (Dynamic) -->
+<section class="w-full lg:w-1/2 flex flex-col p-md md:p-huge bg-surface-container-lowest overflow-y-auto">
+<!-- Toggle Content Container -->
+<div class="w-full max-w-md mx-auto my-auto" id="auth-container">
+<!-- LOGIN VIEW -->
+<div class="" id="login-view">
+<div class="mb-xl">
+<h2 class="font-headline-3 text-headline-3 text-on-surface mb-xs">Welcome Back</h2>
+<p class="font-body-medium text-on-surface-variant">Please enter your details to access your farm metrics.</p>
+</div>
+<form class="space-y-lg" id="loginForm" novalidate="">
+<!-- Email Field -->
+<div class="space-y-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant" for="login-email">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">mail</span>
+<input class="w-full h-[52px] pl-huge pr-md rounded-lg border border-outline bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:border-primary transition-all font-body-medium" id="login-email" name="email" placeholder="name@farm.com" required="" type="email"/>
+</div>
+<p class="hidden text-error text-body-small mt-1" id="login-email-error"></p>
+</div>
+<!-- Password Field -->
+<div class="space-y-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant" for="login-password">Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">lock</span>
+<input class="w-full h-[52px] pl-huge pr-[52px] rounded-lg border border-outline bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:border-primary transition-all font-body-medium" id="login-password" name="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute right-md top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors" onclick="togglePasswordVisibility('login-password', 'login-password-icon')" type="button">
+<span class="material-symbols-outlined" id="login-password-icon">visibility</span>
+</button>
+</div>
+<p class="hidden text-error text-body-small mt-1" id="login-password-error"></p>
+</div>
+<!-- Utilities -->
+<div class="flex items-center justify-between">
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-small text-body-small text-on-surface-variant group-hover:text-primary transition-colors">Remember me</span>
+</label>
+<a class="font-label-bold text-label-bold text-primary hover:underline transition-all" href="#">Forgot password?</a>
+</div>
+<!-- Primary CTA -->
+<button class="w-full h-[56px] bg-primary text-on-primary rounded-xl font-button text-button shadow-md hover:shadow-xl hover:bg-primary-container hover:text-on-primary-container active:scale-[0.98] transition-all flex items-center justify-center gap-sm" type="submit">
+                        Login to Dashboard
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</form>
+<div class="relative flex items-center py-md mt-md">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="flex-shrink mx-md font-body-small text-body-small text-outline">OR</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<button class="w-full h-[52px] border border-outline rounded-xl flex items-center justify-center gap-sm font-button text-on-surface-variant hover:bg-surface-container-low transition-all" onclick="simulateGoogleLogin()" type="button">
+<img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtdG915-Xllp4r0z49i4DL47wnHSPc41ipktMbMRyJWD4VAVAnVYzA9zTyETRHD10eHR3iC1iobHjWvu74fPZZ5ySB6nd_SmowLNF-wtbviw3YdC4zUQ5-OD2kX6kwLnhA023voLwHjiDQJ_KdwX6f1MunJzk3YRblIM1WVNeqSKV0ieoozK1O7jui2aTLSNqpkISMKaDzprGNHH6VV1dwG5h6yKhO88dMcD2jk0Ydh_D6Z3suh0DD6fT1PxgSSIRJpvYp9K0w3J-8"/>
+                    Continue with Google
+                </button>
+<div class="mt-xxl text-center">
+<p class="font-body-medium text-on-surface-variant">
+                        Don't have an account? 
+                        <button class="font-label-bold text-label-bold text-primary hover:underline decoration-2 underline-offset-4" onclick="switchView('signup')">Create account</button>
+</p>
+</div>
+</div>
+<!-- SIGN UP VIEW (Multi-step Wizard) -->
+<div class="hidden" id="signup-view">
+<!-- Progress Indicator -->
+<div class="w-full mb-xl">
+<div class="flex items-center justify-between relative">
+<div class="absolute top-5 left-0 w-full h-0.5 bg-surface-container-high z-0"></div>
+<div class="absolute top-5 left-0 h-0.5 bg-primary z-0 transition-all duration-500" id="progress-line" style="width: 0%"></div>
+<div class="relative z-10 flex flex-col items-center gap-xs">
+<div class="w-10 h-10 rounded-full flex items-center justify-center step-active transition-all duration-300" id="step-dot-1">
+<span class="font-label-bold text-label-bold" id="step-icon-1">1</span>
+</div>
+<span class="font-label-bold text-label-bold text-primary text-xs">Personal</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-xs">
+<div class="w-10 h-10 rounded-full flex items-center justify-center step-inactive transition-all duration-300" id="step-dot-2">
+<span class="font-label-bold text-label-bold" id="step-icon-2">2</span>
+</div>
+<span class="font-label-bold text-label-bold text-on-surface-variant text-xs">Farm</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-xs">
+<div class="w-10 h-10 rounded-full flex items-center justify-center step-inactive transition-all duration-300" id="step-dot-3">
+<span class="font-label-bold text-label-bold" id="step-icon-3">3</span>
+</div>
+<span class="font-label-bold text-label-bold text-on-surface-variant text-xs">Verify</span>
+</div>
+</div>
+</div>
+<div class="space-y-lg" id="wizard-form">
+<!-- Step 1 Content -->
+<div class="fade-enter space-y-md" id="signup-step-1">
+<div class="space-y-xs">
+<h2 class="font-headline-3 text-headline-3 text-on-surface">Grow with Us</h2>
+<p class="font-body-medium text-on-surface-variant">Let's start with your basic information.</p>
+</div>
+<div class="space-y-md">
+<div class="space-y-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant">Full Name</label>
+<input class="w-full h-12 rounded-lg border border-outline bg-surface-container-lowest px-md focus:ring-2 focus:ring-primary transition-all" id="reg-name" placeholder="e.g. Rajesh Kumar" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant">Email Address</label>
+<input class="w-full h-12 rounded-lg border border-outline bg-surface-container-lowest px-md focus:ring-2 focus:ring-primary transition-all" id="reg-email" placeholder="rajesh@farmmail.com" type="email"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant">Password</label>
+<div class="relative">
+<input class="w-full h-12 rounded-lg border border-outline bg-surface-container-lowest px-md pr-huge focus:ring-2 focus:ring-primary transition-all" id="reg-password" placeholder="Min 8 characters" type="password"/>
+<button class="absolute right-md top-1/2 -translate-y-1/2 text-on-surface-variant" onclick="togglePasswordVisibility('reg-password', 'reg-pass-icon')" type="button">
+<span class="material-symbols-outlined" id="reg-pass-icon">visibility</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 2 Content -->
+<div class="hidden fade-enter space-y-md" id="signup-step-2">
+<div class="space-y-xs">
+<h2 class="font-headline-3 text-headline-3 text-on-surface">Farm Details</h2>
+<p class="font-body-medium text-on-surface-variant">Help us tailor your dashboard experience.</p>
+</div>
+<div class="space-y-md">
+<div class="space-y-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant">Farm Location</label>
+<input class="w-full h-12 rounded-lg border border-outline bg-surface-container-lowest px-md focus:ring-2 focus:ring-primary transition-all" id="reg-location" placeholder="Village, District" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant">Size (Acres)</label>
+<input class="w-full h-12 rounded-lg border border-outline bg-surface-container-lowest px-md focus:ring-2 focus:ring-primary transition-all" id="reg-size" placeholder="e.g. 5" type="number"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant">Primary Crop</label>
+<select class="w-full h-12 rounded-lg border border-outline bg-surface-container-lowest px-md focus:ring-2 focus:ring-primary transition-all" id="reg-crop">
+<option value="">Select</option>
+<option>Rice</option>
+<option>Wheat</option>
+<option>Cotton</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 3 Content (Verification) -->
+<div class="hidden fade-enter space-y-md text-center" id="signup-step-3">
+<div class="space-y-xs">
+<h2 class="font-headline-3 text-headline-3 text-on-surface">Verification</h2>
+<p class="font-body-medium text-on-surface-variant">We sent a 4-digit code to your email.</p>
+</div>
+<div class="flex justify-center gap-md py-md">
+<input class="otp-input w-12 h-14 text-center text-xl font-bold rounded-lg border border-outline bg-surface-container-lowest focus:ring-2 focus:ring-primary outline-none" maxlength="1" type="text"/>
+<input class="otp-input w-12 h-14 text-center text-xl font-bold rounded-lg border border-outline bg-surface-container-lowest focus:ring-2 focus:ring-primary outline-none" maxlength="1" type="text"/>
+<input class="otp-input w-12 h-14 text-center text-xl font-bold rounded-lg border border-outline bg-surface-container-lowest focus:ring-2 focus:ring-primary outline-none" maxlength="1" type="text"/>
+<input class="otp-input w-12 h-14 text-center text-xl font-bold rounded-lg border border-outline bg-surface-container-lowest focus:ring-2 focus:ring-primary outline-none" maxlength="1" type="text"/>
+</div>
+<p class="text-body-small text-outline">Didn't receive it? <button class="text-primary font-label-bold">Resend in 30s</button></p>
+</div>
+<!-- Wizard Buttons -->
+<div class="flex items-center justify-between pt-lg">
+<button class="hidden text-on-surface-variant hover:text-primary font-button flex items-center gap-xs" id="wizard-prev" onclick="moveWizard(-1)">
+<span class="material-symbols-outlined">arrow_back</span> Back
+                        </button>
+<div class="flex-grow"></div>
+<button class="bg-primary text-on-primary px-huge h-12 rounded-full font-button flex items-center gap-sm hover:opacity-90 transition-all shadow-md" id="wizard-next" onclick="moveWizard(1)">
+                            Continue <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="mt-xl text-center">
+<p class="font-body-medium text-on-surface-variant">
+                        Already have an account? 
+                        <button class="font-label-bold text-label-bold text-primary hover:underline decoration-2 underline-offset-4" onclick="switchView('login')">Login here</button>
+</p>
+</div>
+</div>
+</div>
+<!-- Footer Small -->
+<footer class="mt-auto pt-huge w-full">
+<div class="flex justify-center gap-lg mb-md">
+<a class="font-body-small text-body-small text-outline hover:text-primary" href="#">Help Center</a>
+<a class="font-body-small text-body-small text-outline hover:text-primary" href="#">Privacy</a>
+<a class="font-body-small text-body-small text-outline hover:text-primary" href="#">Terms</a>
+</div>
+<p class="text-center font-body-small text-body-small text-outline">© 2024 Kisan Sathi. All rights reserved.</p>
+</footer>
+</section>
+</main>
+<!-- Success Toast/Overlay -->
+<div class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-md" id="toast-overlay">
+<div class="bg-surface-container-lowest p-xl rounded-2xl max-w-sm w-full text-center space-y-md shadow-2xl scale-95 opacity-0 transition-all duration-300" id="toast-card">
+<div class="w-20 h-20 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center mx-auto">
+<span class="material-symbols-outlined text-4xl" id="toast-icon">check_circle</span>
+</div>
+<h2 class="font-headline-3 text-headline-3 text-primary" id="toast-title">Success</h2>
+<p class="font-body-medium text-on-surface-variant" id="toast-msg">Action completed successfully.</p>
+<button class="w-full h-12 bg-primary text-on-primary rounded-full font-button" onclick="location.reload()">Continue to App</button>
+</div>
+</div>
+<script>
+    // --- State Management ---
+    let currentStep = 1;
+    const totalSteps = 3;
+
+    // --- View Switching ---
+    function switchView(view) {
+        const login = document.getElementById('login-view');
+        const signup = document.getElementById('signup-view');
+        
+        if(view === 'signup') {
+            login.classList.add('hidden');
+            signup.classList.remove('hidden');
+            signup.classList.add('fade-enter');
+        } else {
+            signup.classList.add('hidden');
+            login.classList.remove('hidden');
+            login.classList.add('fade-enter');
+        }
+    }
+
+    // --- Utilities ---
+    function togglePasswordVisibility(inputId, iconId) {
+        const input = document.getElementById(inputId);
+        const icon = document.getElementById(iconId);
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.innerText = 'visibility_off';
+        } else {
+            input.type = 'password';
+            icon.innerText = 'visibility';
+        }
+    }
+
+    function showToast(title, message, isError = false) {
+        const overlay = document.getElementById('toast-overlay');
+        const card = document.getElementById('toast-card');
+        const tTitle = document.getElementById('toast-title');
+        const tMsg = document.getElementById('toast-msg');
+        const tIcon = document.getElementById('toast-icon');
+
+        tTitle.innerText = title;
+        tMsg.innerText = message;
+        tIcon.innerText = isError ? 'error' : 'check_circle';
+        
+        overlay.classList.remove('hidden');
+        setTimeout(() => {
+            card.classList.remove('scale-95', 'opacity-0');
+            card.classList.add('scale-100', 'opacity-100');
+        }, 10);
+    }
+
+    // --- Login Logic ---
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email');
+        const pass = document.getElementById('login-password');
+        let valid = true;
+
+        // Reset errors
+        document.getElementById('login-email-error').classList.add('hidden');
+        document.getElementById('login-password-error').classList.add('hidden');
+
+        if(!email.value.includes('@')) {
+            document.getElementById('login-email-error').innerText = 'Please enter a valid email';
+            document.getElementById('login-email-error').classList.remove('hidden');
+            email.classList.add('border-error', 'shake');
+            setTimeout(() => email.classList.remove('shake'), 500);
+            valid = false;
+        }
+
+        if(pass.value.length < 6) {
+            document.getElementById('login-password-error').innerText = 'Password must be at least 6 characters';
+            document.getElementById('login-password-error').classList.remove('hidden');
+            pass.classList.add('border-error', 'shake');
+            setTimeout(() => pass.classList.remove('shake'), 500);
+            valid = false;
+        }
+
+        if(valid) {
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> Logging in...';
+            
+            // Simulate JWT Retrieval and redirect
+            setTimeout(() => {
+                showToast('Welcome back!', 'Simulating JWT session creation and redirecting to dashboard...');
+            }, 1200);
+        }
+    });
+
+    // --- Google Simulation ---
+    function simulateGoogleLogin() {
+        showToast('Google Auth', 'Connecting to Google accounts... (Simulation)');
+    }
+
+    // --- Sign Up Wizard Logic ---
+    function moveWizard(direction) {
+        if(direction === 1) {
+            if(!validateStep(currentStep)) return;
+            if(currentStep === totalSteps) {
+                showToast('Account Created', 'Your account has been verified and created successfully!');
+                return;
+            }
+            currentStep++;
+        } else {
+            currentStep--;
+        }
+        updateWizardUI();
+    }
+
+    function validateStep(step) {
+        if(step === 1) {
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            if(!name || !email.includes('@')) {
+                alert('Please provide valid contact information.');
+                return false;
+            }
+        }
+        if(step === 2) {
+            const loc = document.getElementById('reg-location').value;
+            const crop = document.getElementById('reg-crop').value;
+            if(!loc || !crop) {
+                alert('Please provide your basic farm details.');
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function updateWizardUI() {
+        // Update Content
+        for(let i=1; i<=totalSteps; i++) {
+            const el = document.getElementById(`signup-step-${i}`);
+            el.classList.add('hidden');
+            
+            const dot = document.getElementById(`step-dot-${i}`);
+            const icon = document.getElementById(`step-icon-${i}`);
+            const label = dot.nextElementSibling;
+
+            if(i === currentStep) {
+                el.classList.remove('hidden');
+                dot.className = 'w-10 h-10 rounded-full flex items-center justify-center step-active transition-all duration-300';
+                icon.innerHTML = i;
+                label.className = 'font-label-bold text-label-bold text-primary text-xs';
+            } else if(i < currentStep) {
+                dot.className = 'w-10 h-10 rounded-full flex items-center justify-center step-complete transition-all duration-300';
+                icon.innerHTML = 'check';
+                label.className = 'font-label-bold text-label-bold text-on-surface-variant text-xs';
+            } else {
+                dot.className = 'w-10 h-10 rounded-full flex items-center justify-center step-inactive transition-all duration-300';
+                icon.innerHTML = i;
+                label.className = 'font-label-bold text-label-bold text-on-surface-variant text-xs';
+            }
+        }
+
+        // Progress Line
+        const progress = ((currentStep - 1) / (totalSteps - 1)) * 100;
+        document.getElementById('progress-line').style.width = `${progress}%`;
+
+        // Buttons
+        document.getElementById('wizard-prev').classList.toggle('hidden', currentStep === 1);
+        const nextBtn = document.getElementById('wizard-next');
+        if(currentStep === totalSteps) {
+            nextBtn.innerHTML = 'Verify OTP <span class="material-symbols-outlined">verified</span>';
+        } else {
+            nextBtn.innerHTML = 'Continue <span class="material-symbols-outlined">arrow_forward</span>';
+        }
+    }
+
+    // OTP auto-focus
+    const otpInputs = document.querySelectorAll('.otp-input');
+    otpInputs.forEach((input, index) => {
+        input.addEventListener('input', (e) => {
+            if(e.target.value.length === 1 && index < otpInputs.length - 1) {
+                otpInputs[index + 1].focus();
+            }
+        });
+        input.addEventListener('keydown', (e) => {
+            if(e.key === 'Backspace' && !e.target.value && index > 0) {
+                otpInputs[index - 1].focus();
+            }
+        });
+    });
+
+</script>
+</body></html>
